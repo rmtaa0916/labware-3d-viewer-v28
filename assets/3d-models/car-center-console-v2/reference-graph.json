@@ -310,6 +310,39 @@
       "id": "side-reference-replacement-pending",
       "type": "unverified-reference-plan",
       "label": "Existing side.webp is generated and inferred, not an actual side photo. Intended replacement is a strictly orthogonal side view anchored to additional actual owner photos/physical measurements; ImageGen concept pending because generation quota was reached. Do not pass a generated concept off as physical evidence. Vehicle ID, seat/tunnel clearance, full shift-lever travel, mounts and underside dimensions must be measured."
+    },
+    {
+      "id": "sidefit-10mm-candidate-20261224",
+      "type": "validated-visual-candidate",
+      "label": "Isolated 10 mm channel candidate (not deployed): center return 9\u201311 mm, gradual activation/taper, same nominal 380\u00d7290\u00d775 mm, \u00d875 cup opening, 56 mm cup depth, exact planar footprint and no invented mounts. Strict Sculta 0.4.7 PASS; 1 connected watertight GLB, 82,112 triangles, 41,056 welded vertices, 0 bad edges, 1,379 mirrored ray samples with zero count/height differences, 0 mm outline drift, open through-cutout and 4 closed floors, sampled cup wall min 3.511 mm and floor min 3.2432 mm. Verified both tablet and cloud; matched side and 3/4 model renders inspected. Not physical fitment.",
+      "candidate_glb_sha256": "c3e252afe942f9dbc59e73ed51bd4a271ae0b55a031e2354e333b241e74d6518",
+      "current_production_glb_sha256": "5a6c2f9134e4869c19986e72eec89755d61c03a811214406fc19cc65b75e9883",
+      "status": "isolated validated candidate, not deployed"
+    },
+    {
+      "id": "sidefit-technical-sections-20261224",
+      "type": "technical-reference",
+      "label": "Vector drawing derived from baseline and candidate CAD meshes: orthogonal projected side envelope, longitudinal section x=0, transverse waist y=+60.1 mm and cup wells y=\u2212118 mm, all in model millimeters. No actual side photograph or physical scan. Diagram overlays current and candidate, with comparator references; side projection is not solid-wall thickness.",
+      "path": "../../3d-references/car-center-console/sidefit-technical-sections.svg",
+      "status": "documented technical reference only; existing side.webp unchanged"
+    },
+    {
+      "id": "sidefit-model-section-values-20261224",
+      "type": "measured-model-geometry",
+      "label": "CAD mesh measurements: at waist y=+60.1 mm, crest 53.8045 mm, current center top 33.3688 and candidate 36.4093 mm; crest-to-center 20.4357\u219217.3952 mm. At y=0, complete vertical section envelope 23.5786\u219220.5381 mm. Input channel parameter 13\u219210 mm is not the same as crest-to-center or material thickness. These are model-derived, not physical dimensions.",
+      "measurements_mm": {
+        "waist_station_y": 60.1,
+        "rail_crest": 53.804516,
+        "current_center_top": 33.3687806,
+        "candidate_center_top": 36.4093211,
+        "current_crest_to_center": 20.4357354,
+        "candidate_crest_to_center": 17.3951949,
+        "current_center_section_envelope": 23.57862794444444,
+        "candidate_center_section_envelope": 20.538087444444443,
+        "channel_parameter_current": 13,
+        "channel_parameter_candidate": 10
+      },
+      "status": "provisional CAD measurements only"
     }
   ],
   "links": [
@@ -717,6 +750,41 @@
       "source": "physical",
       "target": "side-reference-replacement-pending",
       "relation": "actual 90-degree side photo and measurements required for verification"
+    },
+    {
+      "source": "side-fit-hypothesis-20261224",
+      "target": "sidefit-10mm-candidate-20261224",
+      "relation": "tests conservative 10 mm channel and gradual return hypotheses without production change"
+    },
+    {
+      "source": "sidefit-10mm-candidate-20261224",
+      "target": "sidefit-technical-sections-20261224",
+      "relation": "actual candidate mesh used to derive the dimensional drawing"
+    },
+    {
+      "source": "glb",
+      "target": "sidefit-technical-sections-20261224",
+      "relation": "current production mesh constitutes baseline only"
+    },
+    {
+      "source": "sidefit-technical-sections-20261224",
+      "target": "sidefit-model-section-values-20261224",
+      "relation": "CAD section measurement evidence"
+    },
+    {
+      "source": "sidefit-model-section-values-20261224",
+      "target": "side-fit-hypothesis-20261224",
+      "relation": "tests visual dimensional range; not physical fit evidence"
+    },
+    {
+      "source": "physical",
+      "target": "sidefit-10mm-candidate-20261224",
+      "relation": "physical dimensions and fit still required regardless of strict CAD QA"
+    },
+    {
+      "source": "side-reference-replacement-pending",
+      "target": "sidefit-technical-sections-20261224",
+      "relation": "non-photographic interim reference; generated side image retained"
     }
   ]
 }

@@ -51,3 +51,16 @@ The side design hypothesis remains one continuous thin molded shell with mild ce
 Existing [side.webp](side.webp) is a **generated inferred view**, retained unchanged. A new truly orthogonal generated side-profile concept is pending image-generation availability. It would remain an inferred concept, not a physical photo, and actual further owner images take precedence. The model, GLB, STL, image files and current viewer are unchanged by this documentation pass.
 
 See the [asset reference graph](../../3d-models/car-center-console-v2/reference-graph.json) for source-to-hypothesis and physical-verification relationships.
+
+## Technical side-profile review — 2026-12-24
+
+[Open the editable vector technical drawing](sidefit-technical-sections.svg). It is derived from the exact current-production and isolated candidate CAD meshes, with matched orthogonal side projection, longitudinal section and two transverse sections. It is not a physical scan or actual side photograph; the shaded side envelope is a projection, not a solid wall section. Existing [side.webp](side.webp) remains an explicitly inferred generated image.
+
+The 10 mm channel candidate uses a 9–11 mm provisional center molded-return profile and smoother taper transition. The production model remains at the 13 mm channel setting while the candidate is reviewed. At the model station y=+60.1 mm, rail crest-to-center is 20.4 mm current versus 17.4 mm candidate, and at y=0 the full vertical section envelope is 23.58 mm current versus 20.54 mm candidate. The modeled crest at y=+60.1 mm is 53.80 mm, center top 33.37 mm current and 36.41 mm candidate. These are CAD-derived values; the channel parameter is not the total crest-to-center depth or shell thickness.
+
+Strict Sculta 0.4.7 evaluation and a separate exported-mesh check passed for the isolated candidate: 290 × 380 × 75 mm (width × length × height), one connected watertight shell, 82,112 triangles, 41,056 welded vertices, zero bad edges, zero mirrored height differences across 1,379 samples, zero planar outline drift, four closed recesses and open center cutout. Minimum sampled cup-wall and floor thickness are 3.511 mm and 3.2432 mm. The candidate retains the nominal Ø75 mm cup openings and 56 mm depth; large/small pockets remain 42/33 mm. Matched side and oblique renders were inspected; no mounting geometry or exact vehicle fit is claimed.
+
+- Current production GLB SHA-256: `5a6c2f9134e4869c19986e72eec89755d61c03a811214406fc19cc65b75e9883`
+- Isolated candidate GLB SHA-256: `c3e252afe942f9dbc59e73ed51bd4a271ae0b55a031e2354e333b241e74d6518`
+
+This documentation pass publishes only the technical vector drawing and its evidence relationships. It does not publish the candidate model or modify the current GLB, STL, generated reference image, viewer or gallery. Physical vehicle measurements and a calibrated real side photograph remain prerequisites for verified fit.
