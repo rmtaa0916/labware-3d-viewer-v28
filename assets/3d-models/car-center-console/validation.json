@@ -71,8 +71,8 @@
   },
   "mirror_samples": 1378,
   "mirror_ray_count_mismatches": 0,
-  "mirror_vertical_p95_mm": 2.1850000000000023,
-  "mirror_vertical_max_mm": 4.554999999999993,
+  "mirror_vertical_p95_mm": 0,
+  "mirror_vertical_max_mm": 0,
   "parameters": {
     "length": 380,
     "width": 290,

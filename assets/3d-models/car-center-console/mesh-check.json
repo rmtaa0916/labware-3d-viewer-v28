@@ -4,10 +4,10 @@
     380,
     75
   ],
-  "vertices": 12136,
-  "triangles": 24272,
+  "vertices": 21528,
+  "triangles": 43056,
   "badEdges": 0,
-  "volumeMm3": 391830.9944079511,
+  "volumeMm3": 391833.01055399963,
   "heightScale": 1.0135135135135136,
   "features": [
     {

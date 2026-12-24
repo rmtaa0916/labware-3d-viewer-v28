@@ -46,14 +46,31 @@ function profile(a,expand=0,shrink=1){let w=a.w*shrink+2*expand,l=a.l*shrink+2*e
 const baseLoops=[inset,...features.map(a=>profile(a,f+1))];
 // Triangulate both skins as one continuous perforated deck. Refine the constrained
 // triangulation so the curved height field is sampled instead of stretched across long faces.
-let offset=0;let loops=baseLoops.map(q=>q.map(a=>{XY.push(a);return offset++}));
-let tf=T.ShapeUtils.triangulateShape(baseLoops[0].map(a=>new T.Vector2(...a)),baseLoops.slice(1).map(q=>q.map(a=>new T.Vector2(...a)))).map(q=>cross(XY[q[0]],XY[q[1]],XY[q[2]])>0?q:[q[0],q[2],q[1]]);
+function splitAxis(q){return q.flatMap((a,i)=>{let b=q[(i+1)%q.length];return a[0]*b[0]<-1e-12?[a,[0,lerp(a[1],b[1],a[0]/(a[0]-b[0]))]]:[a]})}
+const full=baseLoops.map(splitAxis);
+const weld=new Map();function id(q){let x=Math.abs(q[0])<1e-8?0:q[0],key=Math.round(x*1e7)+':'+Math.round(q[1]*1e7);if(!weld.has(key)){weld.set(key,XY.length);XY.push([x,q[1]])}return weld.get(key)}
+function rightPath(q,fromTop){
+ const seam=q.map((a,i)=>({a,i})).filter(({a})=>Math.abs(a[0])<1e-8).sort((a,b)=>a.a[1]-b.a[1]),low=seam[0].i,high=seam.at(-1).i;
+ let begin=fromTop?high:low,end=fromTop?low:high,out=[q[begin]],i=begin;
+ while(i!==end){i=(i+1)%q.length;out.push(q[i]);if(out.length>q.length)throw Error('Invalid half path')}
+ if(out.some(q=>q[0]<-1e-8))throw Error('Wrong half boundary winding');
+ return out
+}
+const rightOuter=rightPath(full[0],false);
+const centerHoles=[2,3,4].map(i=>full[i+1]).sort((a,b)=>centroid(b)[1]-centroid(a)[1]);
+// The right half of each centered pocket/cutout is an indentation in the centerline,
+// not an overlapping hole. The right cup is the only closed hole in the half deck.
+const rightContour=[...rightOuter,...centerHoles.flatMap(q=>rightPath(q,true))];
+const rightCup=full[2];
+let local=[...rightContour,...rightCup],rightFaces=T.ShapeUtils.triangulateShape(rightContour.map(q=>new T.Vector2(...q)),[rightCup.map(q=>new T.Vector2(...q))]);
+let tf=[];for(let f of rightFaces){let q=f.map(i=>local[i]);if(cross(...q)<0)q.reverse();let a=q.map(id),b=q.map(q=>id([-q[0],q[1]]));tf.push(a,[b[0],b[2],b[1]])}
+let loops=full.map(q=>q.map(id));
 for(let j=0;j<p.subdivide;j++){
  let cache=new Map();function mid(a,b){let k=a<b?a+':'+b:b+':'+a;if(!cache.has(k)){let x=XY[a],y=XY[b];cache.set(k,XY.length);XY.push([(x[0]+y[0])/2,(x[1]+y[1])/2])}return cache.get(k)}
  tf=tf.flatMap(([a,b,c])=>{let d=mid(a,b),e=mid(b,c),f=mid(c,a);return [[a,d,f],[d,b,e],[f,e,c],[d,e,f]]});
  loops=loops.map(q=>q.flatMap((a,i)=>[a,mid(a,q[(i+1)%q.length])]));
 }
-function resample(loop){for(let j=0;j<p.subdivide;j++)loop=loop.flatMap((a,i)=>{let b=loop[(i+1)%loop.length];return [a,[(a[0]+b[0])/2,(a[1]+b[1])/2]]});return loop}
+function resample(loop){loop=splitAxis(loop);for(let j=0;j<p.subdivide;j++)loop=loop.flatMap((a,i)=>{let b=loop[(i+1)%loop.length];return [a,[(a[0]+b[0])/2,(a[1]+b[1])/2]]});return loop}
 function depthProfile(y){let q=y/sy;let nodes=[[-190,50],[-160,53],[-118,p.cupDepth+t+1],[-72,54],[0,46],[65,50],[110,61],[160,71],[190,70]];
  for(let i=1;i<nodes.length;i++)if(q<=nodes[i][0]){let a=nodes[i-1],b=nodes[i],u=Math.max(0,Math.min(1,(q-a[0])/(b[0]-a[0])));u=u*u*(3-2*u);return lerp(a[1],b[1],u)*H/75}
  return nodes.at(-1)[1]*H/75
@@ -65,7 +82,8 @@ let raw=XY.map(([x,y])=>rawHeight(x,y)),shift=H-Math.max(...raw);
 const ht=(x,y)=>rawHeight(x,y)+shift;
 let tops=XY.map(([x,y])=>v(x,y,ht(x,y))),bottoms=XY.map(([x,y])=>v(x,y,ht(x,y)-t));
 for(let [a,b,c] of tf){tri(tops[a],tops[b],tops[c]);tri(bottoms[a],bottoms[c],bottoms[b])}
-function bridge(a,b,flip=false){if(a.length!==b.length)throw Error('Loop mismatch '+a.length+'/'+b.length);for(let i=0;i<a.length;i++){let j=(i+1)%a.length;if(!flip){tri(a[i],b[i],a[j]);tri(a[j],b[i],b[j])}else{tri(a[i],a[j],b[i]);tri(a[j],b[j],b[i])}}}
+// Symmetric quad triangulation through each face center avoids diagonal bias.
+function bridge(a,b,flip=false){if(a.length!==b.length)throw Error('Loop mismatch '+a.length+'/'+b.length);for(let i=0;i<a.length;i++){let j=(i+1)%a.length,q=[a[i],b[i],b[j],a[j]];if(flip)q.reverse();let c=v(...[0,1,2].map(k=>q.reduce((z,i)=>z+V[i][k],0)/4));for(let n=0;n<4;n++)tri(q[n],q[(n+1)%4],c)}}
 function ring(coords,fn){return coords.map(([x,y])=>v(x,y,fn(x,y)))}
 let outerFull=resample(outer);let edgeMid=ring(outerFull,(x,y)=>Math.min(H,ht(x,y)-t/2));bridge(loops[0].map(i=>tops[i]),edgeMid);bridge(edgeMid,loops[0].map(i=>bottoms[i]));
 function floorCap(ids,positive){let q=ids.map(i=>new T.Vector2(V[i][0],V[i][1]));for(let a of T.ShapeUtils.triangulateShape(q,[])){let ids3=a.map(i=>ids[i]);if((cross(...ids3.map(i=>V[i]))>0)!==positive)ids3.reverse();tri(...ids3)}}

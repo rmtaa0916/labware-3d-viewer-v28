@@ -1,5 +1,5 @@
-OK [71.18ms] parts=1
-- console: V=12136 F=24272 WT=ok NM=0 B=0 g=1 vol=3.92e-4 bbox=[-0.14,-0.19,0.00]..[0.14,0.19,0.07] size=[0.29,0.38,0.07]
-  tags: imported(24272)
+OK [130.41ms] parts=1
+- console: V=21528 F=43056 WT=ok NM=0 B=0 g=1 vol=3.92e-4 bbox=[-0.14,-0.19,0.00]..[0.14,0.19,0.07] size=[0.29,0.38,0.07]
+  tags: imported(43056)
 diff: +console (vol=3.92e-4)
-WARN: part 'console' has 104 micro-sliver faces
+WARN: part 'console' has 80 micro-sliver faces
