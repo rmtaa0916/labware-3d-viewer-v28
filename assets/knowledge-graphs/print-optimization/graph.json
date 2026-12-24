@@ -1,0 +1,626 @@
+{
+  "schema": "directed-evidence-graph/v1",
+  "title": "3D print optimization knowledge graph",
+  "nodes": [
+    {
+      "id": "print-workflow",
+      "type": "workflow",
+      "label": "Reference-grounded 3D print optimization",
+      "detail": "Reusable digital workflow; never modify original render model.",
+      "confidence": "WORKFLOW_RULE",
+      "source_location": "README.md#reusable-workflow"
+    },
+    {
+      "id": "native-source",
+      "type": "evidence",
+      "label": "Versioned original visual asset",
+      "detail": "Pin source code, GLB, textures, selected view, animation state and reference provenance; distinguish actual photos, inferred views and measurements.",
+      "confidence": "WORKFLOW_RULE",
+      "source_location": "README.md#reusable-workflow"
+    },
+    {
+      "id": "transform-scale",
+      "type": "step",
+      "label": "Freeze runtime world transforms and physical scale",
+      "detail": "Update world matrices; flatten transforms, selected visibility and instance matrices; explicitly convert scene metres to STL millimetres; preserve handedness, orientation and envelope.",
+      "confidence": "WORKFLOW_RULE",
+      "source_location": "README.md#reusable-workflow"
+    },
+    {
+      "id": "runtime-export",
+      "type": "step",
+      "label": "Ground truth STLExporter capture",
+      "detail": "Pin exact dependency version, export actual visible rendered mesh triangles first; store unmodified archive separately.",
+      "confidence": "WORKFLOW_RULE",
+      "source_location": "README.md#reusable-workflow"
+    },
+    {
+      "id": "three-export-docs",
+      "type": "reference",
+      "label": "Three.js STLExporter",
+      "detail": "https://threejs.org/docs/#STLExporter",
+      "confidence": "EXTRACTED",
+      "source_location": "https://threejs.org/docs/#STLExporter"
+    },
+    {
+      "id": "three-export-source",
+      "type": "reference",
+      "label": "Three.js STLExporter source",
+      "detail": "https://github.com/mrdoob/three.js/blob/dev/examples/jsm/exporters/STLExporter.js",
+      "confidence": "EXTRACTED",
+      "source_location": "https://github.com/mrdoob/three.js/blob/dev/examples/jsm/exporters/STLExporter.js"
+    },
+    {
+      "id": "triangle-check",
+      "type": "gate",
+      "label": "Exact raw triangle and world-coordinate audit",
+      "detail": "Compare Float32 triangle multiset and oriented hash to source mesh traversal; account for winding, instance transforms, triangulation and roundoff; no silent omission.",
+      "confidence": "WORKFLOW_RULE",
+      "source_location": "README.md#reusable-workflow"
+    },
+    {
+      "id": "raw-stl",
+      "type": "artifact",
+      "label": "Unmodified raw STL",
+      "detail": "Triangle-equivalent export, never claim printable from exporter success.",
+      "confidence": "WORKFLOW_RULE",
+      "source_location": "README.md#reusable-workflow"
+    },
+    {
+      "id": "classify",
+      "type": "step",
+      "label": "Classify each source component",
+      "detail": "Record visible, hidden, texture/decal plane, zero-thickness/open shell or tube, solid positive volume; mark unsupported component and explicit omission.",
+      "confidence": "WORKFLOW_RULE",
+      "source_location": "README.md#reusable-workflow"
+    },
+    {
+      "id": "feature-budget",
+      "type": "step",
+      "label": "Printable detail policy",
+      "detail": "Preserve visible silhouette, vent/ribs/buttons/lock, recesses and relief at scale; inspect actual photos and prioritize visible geometry. Decide what to thicken, emboss or simplify from printer envelope, keep originals separate.",
+      "confidence": "WORKFLOW_RULE",
+      "source_location": "README.md#reusable-workflow"
+    },
+    {
+      "id": "printer-constraints",
+      "type": "gate",
+      "label": "Physical printer feature limits",
+      "detail": "Model-specific actual printer/nozzle/resin/layer height and material. Print test coupon; FDM 0.45\u20130.60 mm stroke/gap and relief 0.35\u20130.5 mm are initial candidates for 0.4 mm nozzle only; resin 0.15\u20130.25 mm stroke requires coupon. Never guarantee printing.",
+      "confidence": "WORKFLOW_RULE",
+      "source_location": "README.md#reusable-workflow"
+    },
+    {
+      "id": "decals",
+      "type": "step",
+      "label": "Optical labels versus printable geometry",
+      "detail": "Keep tiny original graphical lettering as SVG/PDF or actual printed decal at model scale; preserve plate shape and display positions; prefer true color separation or inlay rather than gray raised microscopic text.",
+      "confidence": "WORKFLOW_RULE",
+      "source_location": "README.md#reusable-workflow"
+    },
+    {
+      "id": "grouping",
+      "type": "step",
+      "label": "Semantic physical part grouping",
+      "detail": "Group by material, intended assembly seam and functional part; retain separate body, door, controls, vents, locks, hinges, legs and other reference-supported parts as appropriate.",
+      "confidence": "WORKFLOW_RULE",
+      "source_location": "README.md#reusable-workflow"
+    },
+    {
+      "id": "repair",
+      "type": "step",
+      "label": "Topology repair and local union",
+      "detail": "Repair zero-thickness, boundary, normals, degenerate triangles, self-intersection and non-manifold welds; locally union same-part overlap; no global remesh if it erases detail. Validate each part singly.",
+      "confidence": "WORKFLOW_RULE",
+      "source_location": "README.md#reusable-workflow"
+    },
+    {
+      "id": "seats",
+      "type": "step",
+      "label": "Assembly seats and overlaps",
+      "detail": "Define interfaces/seats and clearances; distinguish touching from volumetric overlap; test pairwise intersections. Clearance is printer-specific, not fit guarantee.",
+      "confidence": "WORKFLOW_RULE",
+      "source_location": "README.md#reusable-workflow"
+    },
+    {
+      "id": "color",
+      "type": "step",
+      "label": "Physical color separation",
+      "detail": "STL is typically geometry-only; exported separate colored parts require assembly manifest and optionally 3MF or slicer color mapping. Do not claim textures in STL.",
+      "confidence": "WORKFLOW_RULE",
+      "source_location": "README.md#reusable-workflow"
+    },
+    {
+      "id": "master",
+      "type": "artifact",
+      "label": "Printable master kit",
+      "detail": "Separate one-component outward closed solids and assembly manifest; keep source and raw STL immutable.",
+      "confidence": "WORKFLOW_RULE",
+      "source_location": "README.md#reusable-workflow"
+    },
+    {
+      "id": "topology",
+      "type": "gate",
+      "label": "Per-part digital solid validity",
+      "detail": "Each part has exactly one connected component, zero boundary/non-manifold edges, positive signed volume; inspect self-intersections independently and preserve intentional cavities.",
+      "confidence": "WORKFLOW_RULE",
+      "source_location": "README.md#reusable-workflow"
+    },
+    {
+      "id": "overlap",
+      "type": "gate",
+      "label": "Assembly digital interference",
+      "detail": "Evaluate positive-volume intersections and bounding dimensions; use same transforms and orientation; zero nominal overlap means digital check only, not real fit.",
+      "confidence": "WORKFLOW_RULE",
+      "source_location": "README.md#reusable-workflow"
+    },
+    {
+      "id": "surface",
+      "type": "gate",
+      "label": "Bidirectional geometric fidelity",
+      "detail": "Nearest-point distance sample source\u2192master AND master\u2192source, report sample count and quantiles; distinguish buried, omitted, altered and externally visible surfaces; no one-way metric implying full equality.",
+      "confidence": "WORKFLOW_RULE",
+      "source_location": "README.md#reusable-workflow"
+    },
+    {
+      "id": "visual",
+      "type": "gate",
+      "label": "High-detail matched-view inspection",
+      "detail": "Render actual exported STLs and original visual asset at matching scales, cameras, optics, closeups and underside; preserve high-detail rendering. Show before/after and monochrome/color-separated parts; compare actual photo separately.",
+      "confidence": "WORKFLOW_RULE",
+      "source_location": "README.md#reusable-workflow"
+    },
+    {
+      "id": "physical",
+      "type": "gate",
+      "label": "Physical fit and print test",
+      "detail": "Slicer preview, support orientation, per-printer test coupon, measured parts, clearance and assembly. Physical verification remains pending until actual trial; not replaced by watertight geometry.",
+      "confidence": "WORKFLOW_RULE",
+      "source_location": "README.md#reusable-workflow"
+    },
+    {
+      "id": "qa",
+      "type": "gate",
+      "label": "Release QA",
+      "detail": "Required provenance, raw fidelity, classification/omissions, per-part topology, overlaps, both geometric directions, matched visual inspection; distinguish digital pass and unvalidated physical result.",
+      "confidence": "WORKFLOW_RULE",
+      "source_location": "README.md#reusable-workflow"
+    },
+    {
+      "id": "provenance",
+      "type": "step",
+      "label": "Durable reproducibility",
+      "detail": "Pin source asset/version, dependency version and commands; archive raw/source, optimization manifest, evidence and QA metrics, and link workflow/reference graph. Store detailed receipts privately when needed.",
+      "confidence": "WORKFLOW_RULE",
+      "source_location": "README.md#reusable-workflow"
+    },
+    {
+      "id": "case-v72",
+      "type": "case",
+      "label": "Haier V72 r187 1:10 experiment",
+      "detail": "Specific example only; no generic threshold inferred.",
+      "confidence": "WORKFLOW_RULE",
+      "source_location": "README.md#haier-v72-r187-print-case"
+    },
+    {
+      "id": "case-raw",
+      "type": "case-evidence",
+      "label": "Exact raw V72 STL export",
+      "detail": "252 visible meshes batched into 56; 33 hidden source meshes excluded by runtime; 25,616 visible triangles; exact Float32 vertices and oriented triangle hash; coordinate deviation 0 mm. Raw welded 461 components, 46 boundary and 18 nonmanifold edges.",
+      "confidence": "REPORTED_CASE_MEASUREMENT",
+      "source_location": "README.md#haier-v72-r187-print-case"
+    },
+    {
+      "id": "case-classified",
+      "type": "case-evidence",
+      "label": "V72 physical candidate",
+      "detail": "After removing decal planes/open tubes, 25,020 tris, 453 components, zero boundary and 18 nonmanifold edges; at least 265 positive-volume overlap pairs.",
+      "confidence": "REPORTED_CASE_MEASUREMENT",
+      "source_location": "README.md#haier-v72-r187-print-case"
+    },
+    {
+      "id": "case-master",
+      "type": "case-evidence",
+      "label": "V72 optimized kit",
+      "detail": "35 outward watertight one-component STLs, 124,354 triangles; 16 nominal overlap pairs reduced to 0; 105.785 \u00d7 99.9 \u00d7 198 mm envelope at 1:10.",
+      "confidence": "REPORTED_CASE_MEASUREMENT",
+      "source_location": "README.md#haier-v72-r187-print-case"
+    },
+    {
+      "id": "case-distance",
+      "type": "case-evidence",
+      "label": "V72 nearest surface measurements",
+      "detail": "5,000 samples per direction. Master\u2192candidate mean 0.024 mm, p95 0.130 mm, 98.3% within 0.5 mm, 99.88% within 1 mm. Source\u2192master mean 0.907 mm, p95 5.763 mm, 78.64% within 0.5 mm; buried/overlapping source surfaces and omitted native empty drawers explain some discrepancy; not full fidelity.",
+      "confidence": "REPORTED_CASE_MEASUREMENT",
+      "source_location": "README.md#haier-v72-r187-print-case"
+    },
+    {
+      "id": "case-limits",
+      "type": "limitation",
+      "label": "V72 digital evidence limitations",
+      "detail": "No observed physical print, fit or assembly. Do not infer actual undocumented rear/underside geometry or printer feature resolution. Raw and optimized kits retained separately in owner archive.",
+      "confidence": "EXPLICIT_LIMITATION",
+      "source_location": "README.md#haier-v72-r187-print-case"
+    }
+  ],
+  "links": [
+    {
+      "source": "print-workflow",
+      "target": "native-source",
+      "relation": "starts with",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "native-source",
+      "target": "transform-scale",
+      "relation": "anchors",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "transform-scale",
+      "target": "runtime-export",
+      "relation": "precondition",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "three-export-docs",
+      "target": "runtime-export",
+      "relation": "documents",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "three-export-source",
+      "target": "runtime-export",
+      "relation": "implementation reference",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "runtime-export",
+      "target": "raw-stl",
+      "relation": "creates",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "raw-stl",
+      "target": "triangle-check",
+      "relation": "requires",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "native-source",
+      "target": "triangle-check",
+      "relation": "compare against",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "triangle-check",
+      "target": "classify",
+      "relation": "pass then",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "classify",
+      "target": "feature-budget",
+      "relation": "selects",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "classify",
+      "target": "decals",
+      "relation": "routes optical details",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "classify",
+      "target": "grouping",
+      "relation": "routes solid components",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "feature-budget",
+      "target": "printer-constraints",
+      "relation": "tests printability",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "printer-constraints",
+      "target": "decals",
+      "relation": "routes too-small labels",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "feature-budget",
+      "target": "grouping",
+      "relation": "preserves priority geometry",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "grouping",
+      "target": "repair",
+      "relation": "prepare each part",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "repair",
+      "target": "topology",
+      "relation": "validate",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "repair",
+      "target": "seats",
+      "relation": "check assembly",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "seats",
+      "target": "overlap",
+      "relation": "validate interference",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "grouping",
+      "target": "color",
+      "relation": "supports",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "color",
+      "target": "master",
+      "relation": "assemble separate parts",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "decals",
+      "target": "master",
+      "relation": "optional physical decoration",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "topology",
+      "target": "master",
+      "relation": "required gate",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "overlap",
+      "target": "master",
+      "relation": "required gate",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "master",
+      "target": "surface",
+      "relation": "sample",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "native-source",
+      "target": "surface",
+      "relation": "compare against",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "raw-stl",
+      "target": "surface",
+      "relation": "alternate comparison source",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "master",
+      "target": "visual",
+      "relation": "render",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "native-source",
+      "target": "visual",
+      "relation": "matched original",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "visual",
+      "target": "qa",
+      "relation": "required evidence",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "surface",
+      "target": "qa",
+      "relation": "required evidence",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "triangle-check",
+      "target": "qa",
+      "relation": "required evidence",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "classify",
+      "target": "qa",
+      "relation": "document omissions",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "topology",
+      "target": "qa",
+      "relation": "required evidence",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "overlap",
+      "target": "qa",
+      "relation": "required evidence",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "printer-constraints",
+      "target": "physical",
+      "relation": "verify on printer",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "master",
+      "target": "physical",
+      "relation": "test physical copy",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "physical",
+      "target": "qa",
+      "relation": "record physical status separately",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "qa",
+      "target": "provenance",
+      "relation": "publish evidence",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "provenance",
+      "target": "native-source",
+      "relation": "reuse next iteration",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "case-v72",
+      "target": "case-raw",
+      "relation": "measured raw",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "case-v72",
+      "target": "case-classified",
+      "relation": "measured candidate",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "case-v72",
+      "target": "case-master",
+      "relation": "measured master",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "case-v72",
+      "target": "case-distance",
+      "relation": "measured fidelity",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "case-v72",
+      "target": "case-limits",
+      "relation": "limitations",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "case-raw",
+      "target": "triangle-check",
+      "relation": "case proof",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "case-classified",
+      "target": "classify",
+      "relation": "case proof",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "case-master",
+      "target": "topology",
+      "relation": "case proof",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "case-master",
+      "target": "overlap",
+      "relation": "case proof",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "case-master",
+      "target": "master",
+      "relation": "case artifact",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "case-distance",
+      "target": "surface",
+      "relation": "case proof",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "case-limits",
+      "target": "physical",
+      "relation": "no physical verification",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "case-limits",
+      "target": "qa",
+      "relation": "explicit limitations",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    },
+    {
+      "source": "case-v72",
+      "target": "print-workflow",
+      "relation": "demonstrates method",
+      "confidence": "EXPLICIT_WORKFLOW",
+      "source_location": "README.md"
+    }
+  ]
+}

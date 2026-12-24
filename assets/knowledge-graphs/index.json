@@ -1,0 +1,17 @@
+{
+  "title": "3D design evidence graph index",
+  "graphs": [
+    {
+      "type": "reusable-print-workflow",
+      "path": "print-optimization/graph.json",
+      "query": "print-optimization/query.py",
+      "readme": "print-optimization/README.md"
+    },
+    {
+      "type": "asset-specific",
+      "path": "../3d-models/car-center-console-v2/reference-graph.json",
+      "note": "Visual model evidence, independently maintained."
+    }
+  ],
+  "integration": "Root README identifies graph index. Native Graphify status is documented separately; manual semantic graph is not native CLI output."
+}
