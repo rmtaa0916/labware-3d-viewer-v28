@@ -240,6 +240,76 @@
       "type": "validation",
       "label": "PASS exact 290\u00d7380\u00d775mm, 0 bad edges, 1379 mirrored ray samples zero drift, 4 closed recess floors and open center, strict Sculta and identical exported GLB SHA; matched-camera four-view Blender visual review passed after rejecting rougher candidate",
       "path": "six-detail-before-after.jpg"
+    },
+    {
+      "id": "analog-5-0-resto-mustang-cup",
+      "type": "published-comparator-dimensions",
+      "label": "5.0 Resto 1987\u201393 Mustang aftermarket cup-holder panel: published cup opening width 2.95 in (74.93 mm), depth 1.98 in (50.29 mm). Different vehicle/part; not target measurements.",
+      "url": "https://lmr.com/item/LRS-04490D-K/mustang-cup-holder-console-panel-black-87-93",
+      "dimensions_mm": {
+        "opening_width": 74.93,
+        "depth": 50.29
+      }
+    },
+    {
+      "id": "analog-ocam-landcruiser-jumbo",
+      "type": "published-comparator-dimensions",
+      "label": "OCAM/Department of the Interior Toyota LandCruiser full-length floor-console jumbo cup: 88 mm internal diameter and 75 mm internal depth including lower narrow tier. Different larger console; upper-end example, not target depth or universal clearance.",
+      "url": "https://www.ocamindustries.com.au/page/full-length-floor-consoles/",
+      "dimensions_mm": {
+        "internal_diameter": 88,
+        "internal_depth_including_tier": 75
+      }
+    },
+    {
+      "id": "guidance-abs-nominal-wall",
+      "type": "engineering-guidance",
+      "label": "Protolabs general ABS molding guidance: consistent nominal wall thickness approximately 1\u20133.5 mm and appropriate draft/radii; illustrative material/process guidance only, not actual target material or wall measurement.",
+      "urls": [
+        "https://www.protolabs.com/resources/design-tips/leveraging-low-volume-injection-molding/",
+        "https://www.protolabs.com/en-gb/resources/guides-and-trend-reports/prototype-to-production/",
+        "https://www.protolabs.com/en-gb/resources/design-tips/improving-part-design-with-uniform-wall-thickness/"
+      ]
+    },
+    {
+      "id": "side-fit-hypothesis-20261224",
+      "type": "provisional-design-hypothesis",
+      "label": "Reasonable visual-model side estimate grounded in comparator automotive console cup dimensions, molding principles and actual owner's overhead image; all target estimates are hypotheses, not measured specifications or fit standard. Existing GLB unchanged. Envelope 380\u00d7290\u00d775 mm; cup \u00d875 mm, depth 50\u201360 (56 current); large pocket 35\u201345 (42 current); small pocket 25\u201335 (33 current); central depression 8\u201312 (current 13; proposed range only); center skirt/return ~8\u201313; nominal wall 3.2. No invented tabs or mounting features.",
+      "ranges_mm": {
+        "envelope_length_width_height": [
+          380,
+          290,
+          75
+        ],
+        "cup_opening": 75,
+        "cup_depth": [
+          50,
+          60
+        ],
+        "large_pocket_depth": [
+          35,
+          45
+        ],
+        "small_pocket_depth": [
+          25,
+          35
+        ],
+        "central_depression": [
+          8,
+          12
+        ],
+        "center_return": [
+          8,
+          13
+        ],
+        "nominal_shell": 3.2
+      },
+      "status": "proposed visual envelope only; no geometry update"
+    },
+    {
+      "id": "side-reference-replacement-pending",
+      "type": "unverified-reference-plan",
+      "label": "Existing side.webp is generated and inferred, not an actual side photo. Intended replacement is a strictly orthogonal side view anchored to additional actual owner photos/physical measurements; ImageGen concept pending because generation quota was reached. Do not pass a generated concept off as physical evidence. Vehicle ID, seat/tunnel clearance, full shift-lever travel, mounts and underside dimensions must be measured."
     }
   ],
   "links": [
@@ -587,6 +657,66 @@
       "source": "detail-charcoal",
       "target": "refine-six-detail-validation",
       "relation": "requires visual and mesh verification"
+    },
+    {
+      "source": "analog-5-0-resto-mustang-cup",
+      "target": "side-fit-hypothesis-20261224",
+      "relation": "published similar opening and 50.29 mm cup depth constrain plausible range, not exact target"
+    },
+    {
+      "source": "analog-mustang-depth",
+      "target": "side-fit-hypothesis-20261224",
+      "relation": "published 63.5 mm comparator supports range plausibility only"
+    },
+    {
+      "source": "analog-ocam-landcruiser-jumbo",
+      "target": "side-fit-hypothesis-20261224",
+      "relation": "deeper stepped jumbo cup as upper-end construction analog only"
+    },
+    {
+      "source": "guidance-abs-nominal-wall",
+      "target": "side-fit-hypothesis-20261224",
+      "relation": "supports provisional 3.2 mm nominal wall and draft; not physical validation"
+    },
+    {
+      "source": "original",
+      "target": "side-fit-hypothesis-20261224",
+      "relation": "visible form and openings only; side heights remain unknown"
+    },
+    {
+      "source": "analog-hyundai-sonata-side",
+      "target": "side-fit-hypothesis-20261224",
+      "relation": "observed variable molded return; no numerical transfer"
+    },
+    {
+      "source": "analog-tacoma-side",
+      "target": "side-fit-hypothesis-20261224",
+      "relation": "observed curved return; no numerical transfer"
+    },
+    {
+      "source": "side-fit-hypothesis-20261224",
+      "target": "params",
+      "relation": "proposed evaluation bounds, current parameters unchanged"
+    },
+    {
+      "source": "side-fit-hypothesis-20261224",
+      "target": "physical",
+      "relation": "requires exact vehicle clearance and physical measurements"
+    },
+    {
+      "source": "side",
+      "target": "side-reference-replacement-pending",
+      "relation": "existing inferred image retained pending stronger evidence"
+    },
+    {
+      "source": "side-fit-hypothesis-20261224",
+      "target": "side-reference-replacement-pending",
+      "relation": "guides provisional side concept only"
+    },
+    {
+      "source": "physical",
+      "target": "side-reference-replacement-pending",
+      "relation": "actual 90-degree side photo and measurements required for verification"
     }
   ]
 }
