@@ -11,7 +11,7 @@ function renderNow(){pending=0;if(!document.hidden){r.render(scene,camera);rende
 function render(){if(!pending&&!document.hidden)pending=requestAnimationFrame(renderNow)}
 function resize(){let w=vp.clientWidth,h=vp.clientHeight;if(!w||!h)return;r.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();render()}
 new ResizeObserver(resize).observe(vp);controls.addEventListener('change',render);
-const dirs={iso:[.47,.83,.78],top:[0,1,.0001],side:[1,.015,0],bottom:[0,-1,.0001]},refs={iso:'three-quarter',top:'overhead',side:'side',bottom:'underside'};
+const dirs={iso:[.10,1.1,.38],top:[0,1,.0001],side:[-1,.015,0],bottom:[0,-1,-.0001]},refs={iso:'three-quarter',top:'overhead',side:'side',bottom:'underside'};
 function view(name){active=name;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));el('reference').src=new URL('../../../3d-references/car-center-console/'+refs[name]+'.webp',location.href);el('refLabel').textContent='Reference · '+refs[name];if(!model)return;
  let center=box.getCenter(new THREE.Vector3()),radius=box.getSize(new THREE.Vector3()).length()/2,angular=Math.min(camera.fov*Math.PI/360,Math.atan(Math.tan(camera.fov*Math.PI/360)*camera.aspect));
  const d=radius/Math.sin(angular)*1.02;

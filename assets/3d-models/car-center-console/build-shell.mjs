@@ -70,15 +70,25 @@ for(let j=0;j<p.subdivide;j++){
  tf=tf.flatMap(([a,b,c])=>{let d=mid(a,b),e=mid(b,c),f=mid(c,a);return [[a,d,f],[d,b,e],[f,e,c],[d,e,f]]});
  loops=loops.map(q=>q.flatMap((a,i)=>[a,mid(a,q[(i+1)%q.length])]));
 }
+// Refine only the deck interior; leave the watertight matching opening/edge
+// loops unchanged. Symmetric triangle fans eliminate broad diagonal facets.
+for(let pass=0;pass<1;pass++){
+ const boundary=new Set();const ek=(a,b)=>a<b?a+':'+b:b+':'+a;
+ for(let q of loops)for(let i=0;i<q.length;i++)boundary.add(ek(q[i],q[(i+1)%q.length]));
+ const mids=new Map(),refined=[];
+ function mid(a,b){let key=ek(a,b);if(!mids.has(key)){let x=XY[a],y=XY[b];mids.set(key,XY.length);XY.push([(x[0]+y[0])/2,(x[1]+y[1])/2])}return mids.get(key)}
+ for(let face of tf){let q=face.flatMap((a,i)=>{let b=face[(i+1)%3];return boundary.has(ek(a,b))?[a]:[a,mid(a,b)]});let k=XY.length;XY.push([face.reduce((z,i)=>z+XY[i][0],0)/3,face.reduce((z,i)=>z+XY[i][1],0)/3]);for(let i=0;i<q.length;i++)refined.push([q[i],q[(i+1)%q.length],k])}
+ tf=refined;
+}
 function resample(loop){loop=splitAxis(loop);for(let j=0;j<p.subdivide;j++)loop=loop.flatMap((a,i)=>{let b=loop[(i+1)%loop.length];return [a,[(a[0]+b[0])/2,(a[1]+b[1])/2]]});return loop}
 function depthProfile(y){let q=y/sy;let nodes=[[-190,50],[-160,53],[-118,p.cupDepth+t+1],[-72,54],[0,46],[65,50],[110,61],[160,71],[190,70]];
  for(let i=1;i<nodes.length;i++)if(q<=nodes[i][0]){let a=nodes[i-1],b=nodes[i],u=Math.max(0,Math.min(1,(q-a[0])/(b[0]-a[0])));u=u*u*(3-2*u);return lerp(a[1],b[1],u)*H/75}
  return nodes.at(-1)[1]*H/75
 }
 function distContour(x,y){let min=Infinity;for(let i=0;i<outer.length;i++){let a=outer[i],b=outer[(i+1)%outer.length],dx=b[0]-a[0],dy=b[1]-a[1],u=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));min=Math.min(min,Math.hypot(x-a[0]-u*dx,y-a[1]-u*dy))}return min}
-function rawHeight(x,y){let d=distContour(x,y),rail=(y>-65*sy?3.4:1.1)*Math.exp(-Math.pow((d-10)/5.5,2));return depthProfile(y)+rail}
+function rawHeight(x,y){let d=distContour(x,y),rail=(y>-65*sy?5.5:1.3)*Math.exp(-Math.pow((d-10)/7,2));return depthProfile(y)+rail}
 // Enhance reference-derived edge roll and keep precisely the requested overall height.
-let raw=XY.map(([x,y])=>rawHeight(x,y)),shift=H-Math.max(...raw);
+let raw=XY.map(([x,y])=>rawHeight(x,y)),shift=H-raw.reduce((a,b)=>Math.max(a,b),-Infinity);
 const ht=(x,y)=>rawHeight(x,y)+shift;
 let tops=XY.map(([x,y])=>v(x,y,ht(x,y))),bottoms=XY.map(([x,y])=>v(x,y,ht(x,y)-t));
 for(let [a,b,c] of tf){tri(tops[a],tops[b],tops[c]);tri(bottoms[a],bottoms[c],bottoms[b])}
@@ -92,7 +102,7 @@ for(let k=0;k<features.length;k++){
  const a=features[k],loop=loops[k+1],A=loop.map(i=>tops[i]),B=loop.map(i=>bottoms[i]),lip= a.kind==='cup'?p.cupDepth+t+1 : ht(a.cx,a.cy);
  const open=resample(profile(a,0)),outerBlend=resample(profile(a,f+1));
  let last=A;
- const lipRing=ring(resample(profile(a,0.8)),(x,y)=>a.kind==='cup'?Math.min(H,lip+.7):Math.min(H,ht(x,y)+.6));bridge(last,lipRing);last=lipRing;
+ const shoulder=ring(resample(profile(a,2.2)),(x,y)=>a.kind==='cup'?Math.min(H,lip+.9):Math.min(H,ht(x,y)+.6));bridge(last,shoulder);last=shoulder;const lipRing=ring(resample(profile(a,0.8)),(x,y)=>a.kind==='cup'?Math.min(H,lip+.7):Math.min(H,ht(x,y)+.35));bridge(last,lipRing);last=lipRing;
  const mouth=ring(open,(x,y)=>a.kind==='cup'?lip:ht(x,y)-.5);bridge(last,mouth);last=mouth;
  if(a.kind==='through'){
   const wall=ring(open,(x,y)=>ht(x,y)-t+.3);bridge(last,wall);bridge(wall,B);metrics.push({name:a.name,through:true,dimensions:[a.w,a.topW,a.l]});continue
@@ -109,7 +119,7 @@ for(let k=0;k<features.length;k++){
  metrics.push({name:a.name,opening:[a.w,a.l],bottom:floorZ,outerBottom:floorZ-t,depth:a.depth})
 }
 // Overall height placeholder, and exactly Z=0 at bottom; shift only if needed.
-const zz=V.map(v=>v[2]),zmin=Math.min(...zz),zmax=Math.max(...zz),zs=H/(zmax-zmin);
+const zz=V.map(v=>v[2]),zmin=zz.reduce((a,b)=>Math.min(a,b),Infinity),zmax=zz.reduce((a,b)=>Math.max(a,b),-Infinity),zs=H/(zmax-zmin);
 for(let q of V)q[2]=(q[2]-zmin)*zs;
 const edgeCount=new Map();let volume=0;
 for(let [a,b,c] of F){let x=V[a],y=V[b],z=V[c];volume+=(x[0]*(y[1]*z[2]-y[2]*z[1])+x[1]*(y[2]*z[0]-y[0]*z[2])+x[2]*(y[0]*z[1]-y[1]*z[0]))/6;
@@ -118,7 +128,7 @@ for(let [a,b,c] of F){let x=V[a],y=V[b],z=V[c];volume+=(x[0]*(y[1]*z[2]-y[2]*z[1
 if(volume<0)for(let f of F)f.reverse();
 let bad=[...edgeCount.values()].filter(q=>q[0]!==2||q[1]!==0).length;
 if(bad)throw Error('Non-manifold or inconsistent edge count '+bad);
-const extent=[0,1,2].map(i=>Math.max(...V.map(q=>q[i]))-Math.min(...V.map(q=>q[i])));
+const extent=[0,1,2].map(i=>V.reduce((a,q)=>Math.max(a,q[i]),-Infinity)-V.reduce((a,q)=>Math.min(a,q[i]),Infinity));
 let obj='# Millimeter parametric shell, reference-derived continuous manifold\n'+V.map(q=>'v '+q.map(x=>x.toFixed(7)).join(' ')).join('\n')+'\n'+F.map(q=>'f '+q.map(i=>i+1).join(' ')).join('\n')+'\n';
 fs.writeFileSync('console-shell.obj',obj);
 fs.writeFileSync('mesh-check.json',JSON.stringify({extent,vertices:V.length,triangles:F.length,badEdges:bad,volumeMm3:Math.abs(volume),heightScale:zs,features:metrics,parameters:p},null,2));
