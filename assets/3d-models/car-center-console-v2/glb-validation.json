@@ -1,0 +1,30 @@
+{
+  "dimensions_mm": [
+    289.99999165534973,
+    379.9999952316284,
+    75.00000298023224
+  ],
+  "components": 1,
+  "bad_edges": 0,
+  "triangles": 55572,
+  "vertices_welded": 27786,
+  "ray_hits_mm": {
+    "cutout": [],
+    "leftCup": [
+      0,
+      3.2432
+    ],
+    "rightCup": [
+      0,
+      3.2432
+    ],
+    "largePocket": [
+      21.2029,
+      24.4461
+    ],
+    "smallPocket": [
+      16.6913,
+      19.9345
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "dimensions_mm": [
+    290,
+    380,
+    75
+  ],
+  "ray_hits_mm": {
+    "center cutout": [
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "left cup": [
+      [
+        0,
+        3.2432
+      ],
+      [
+        0,
+        3.2432
+      ],
+      [
+        0,
+        3.2432
+      ]
+    ],
+    "right cup": [
+      [
+        0,
+        3.2432
+      ],
+      [
+        0,
+        3.2432
+      ],
+      [
+        0,
+        3.2432
+      ]
+    ],
+    "large pocket": [
+      [
+        21.2029,
+        24.4461
+      ],
+      [
+        21.2029,
+        24.4461
+      ],
+      [
+        21.2029,
+        24.4461
+      ]
+    ],
+    "small pocket": [
+      [
+        16.6913,
+        19.9345
+      ],
+      [
+        16.6913,
+        19.9345
+      ],
+      [
+        16.6913,
+        19.9345
+      ]
+    ]
+  },
+  "mirror_samples": 1378,
+  "mirror_ray_count_mismatches": 0,
+  "mirror_vertical_p95_mm": 0,
+  "mirror_vertical_max_mm": 0,
+  "parameters": {
+    "length": 380,
+    "width": 290,
+    "height": 75,
+    "cupDiameter": 75,
+    "cupDepth": 56,
+    "cupCenterX": 100.5,
+    "cupCenterY": -118,
+    "cutoutLength": 105,
+    "cutoutCupWidth": 100,
+    "cutoutPocketWidth": 85,
+    "cutoutCenterY": -25,
+    "largePocketWidth": 115,
+    "largePocketLength": 65,
+    "largePocketDepth": 42,
+    "largePocketCenterY": 143,
+    "smallPocketWidth": 85,
+    "smallPocketLength": 60,
+    "smallPocketDepth": 33,
+    "smallPocketCenterY": -146,
+    "shellThickness": 3.2,
+    "edgeFillet": 2.2,
+    "openingFillet": 3,
+    "cornerRadius": 5,
+    "curveSegments": 12,
+    "subdivide": 0,
+    "status": "provisional visual-model dimensions; no mounting features; not fitment verified",
+    "deckGridSpacing": 4,
+    "perimeterReturnProfile": [
+      [
+        -190,
+        9
+      ],
+      [
+        -160,
+        9
+      ],
+      [
+        -118,
+        9
+      ],
+      [
+        -72,
+        11
+      ],
+      [
+        0,
+        10.5
+      ],
+      [
+        65,
+        13
+      ],
+      [
+        110,
+        12
+      ],
+      [
+        160,
+        12
+      ],
+      [
+        190,
+        10
+      ]
+    ],
+    "moldedShoulder": "curved, inference from actual molded-part analogs"
+  }
+}

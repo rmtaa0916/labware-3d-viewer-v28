@@ -1,0 +1,4 @@
+OK [138.06ms] parts=1
+- console: V=27786 F=55572 WT=ok NM=0 B=0 g=1 vol=3.88e-4 bbox=[-0.14,-0.19,0.00]..[0.14,0.19,0.07] size=[0.29,0.38,0.07]
+  tags: imported(55572)
+diff: +console (vol=3.88e-4)

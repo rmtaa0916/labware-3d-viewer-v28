@@ -1,1 +1,340 @@
-{"title":"Car center-console design evidence","type":"asset-reference-graph","source_workflow":"Shared Sculta workflow and inspection graph, 312 nodes/670 links; repository-specific Graphify output/refresh was not present","nodes":[{"id":"original","type":"evidence","label":"Original owner photograph; only observed physical view"},{"id":"overhead","type":"reference","path":"../../3d-references/car-center-console/overhead.webp"},{"id":"three-quarter","type":"reference","path":"../../3d-references/car-center-console/three-quarter.webp"},{"id":"side","type":"inferred-reference","path":"../../3d-references/car-center-console/side.webp"},{"id":"underside","type":"inferred-reference","path":"../../3d-references/car-center-console/underside.webp"},{"id":"silhouette","type":"geometry","label":"Symmetric curved waist, rounded shoulders, cup lobes, squared tail"},{"id":"recesses","type":"geometry","label":"Two closed cup wells, two closed storage pockets"},{"id":"through","type":"geometry","label":"105 mm fully open tapered cutout"},{"id":"shell","type":"geometry","label":"Continuous thickened curved deck and tapered recess shell"},{"id":"params","type":"parameters","path":"parameters.json"},{"id":"mesh","type":"source","path":"build-shell.mjs"},{"id":"sculta","type":"export-source","path":"console.sculta"},{"id":"glb","type":"artifact","path":"console.glb"},{"id":"checks","type":"validation","path":"glb-validation.json"},{"id":"visual","type":"validation","path":"comparison.png"},{"id":"preview","type":"artifact","path":"preview/index.html"},{"id":"physical","type":"unverified","label":"Physical fitment, mount locations, thickness, draft, dimensions and vehicle identity"}],"links":[{"source":"original","target":"overhead","relation":"derived reference"},{"source":"original","target":"three-quarter","relation":"derived reference"},{"source":"original","target":"side","relation":"inferred view"},{"source":"original","target":"underside","relation":"inferred view"},{"source":"overhead","target":"silhouette","relation":"constrains"},{"source":"overhead","target":"through","relation":"constrains"},{"source":"three-quarter","target":"recesses","relation":"constrains transitions"},{"source":"side","target":"shell","relation":"provisional profile"},{"source":"underside","target":"shell","relation":"provisional reverse surface"},{"source":"params","target":"mesh","relation":"editable geometry"},{"source":"silhouette","target":"mesh","relation":"constructs"},{"source":"recesses","target":"mesh","relation":"constructs"},{"source":"through","target":"mesh","relation":"constructs"},{"source":"shell","target":"mesh","relation":"constructs"},{"source":"mesh","target":"sculta","relation":"continuous mesh source"},{"source":"sculta","target":"glb","relation":"strict export"},{"source":"glb","target":"checks","relation":"separate export validation"},{"source":"glb","target":"visual","relation":"actual rendered view comparison"},{"source":"glb","target":"preview","relation":"interactive orbit"},{"source":"physical","target":"params","relation":"measure before fitment"}]}
+{
+  "title": "Car center-console design evidence",
+  "type": "asset-reference-graph",
+  "source_workflow": "Shared Sculta workflow and inspection graph, 312 nodes/670 links; repository-specific Graphify output/refresh was not present",
+  "nodes": [
+    {
+      "id": "original",
+      "type": "evidence",
+      "label": "Original owner photograph; only observed physical view"
+    },
+    {
+      "id": "overhead",
+      "type": "reference",
+      "path": "../../3d-references/car-center-console/overhead.webp"
+    },
+    {
+      "id": "three-quarter",
+      "type": "reference",
+      "path": "../../3d-references/car-center-console/three-quarter.webp"
+    },
+    {
+      "id": "side",
+      "type": "inferred-reference",
+      "path": "../../3d-references/car-center-console/side.webp"
+    },
+    {
+      "id": "underside",
+      "type": "inferred-reference",
+      "path": "../../3d-references/car-center-console/underside.webp"
+    },
+    {
+      "id": "silhouette",
+      "type": "geometry",
+      "label": "Symmetric curved waist, rounded shoulders, cup lobes, squared tail"
+    },
+    {
+      "id": "recesses",
+      "type": "geometry",
+      "label": "Two closed cup wells, two closed storage pockets"
+    },
+    {
+      "id": "through",
+      "type": "geometry",
+      "label": "105 mm fully open tapered cutout"
+    },
+    {
+      "id": "shell",
+      "type": "geometry",
+      "label": "Continuous thickened curved deck and tapered recess shell"
+    },
+    {
+      "id": "params",
+      "type": "parameters",
+      "path": "parameters.json"
+    },
+    {
+      "id": "mesh",
+      "type": "source",
+      "path": "build-shell.mjs"
+    },
+    {
+      "id": "sculta",
+      "type": "export-source",
+      "path": "console.sculta"
+    },
+    {
+      "id": "glb",
+      "type": "artifact",
+      "path": "console.glb"
+    },
+    {
+      "id": "checks",
+      "type": "validation",
+      "path": "glb-validation.json"
+    },
+    {
+      "id": "visual",
+      "type": "validation",
+      "path": "comparison.png"
+    },
+    {
+      "id": "preview",
+      "type": "artifact",
+      "path": "preview/index.html"
+    },
+    {
+      "id": "physical",
+      "type": "unverified",
+      "label": "Physical fitment, mount locations, thickness, draft, dimensions and vehicle identity"
+    },
+    {
+      "id": "analog-hyundai-sonata-side",
+      "type": "construction-analog",
+      "label": "2015\u201317 Sonata OEM bezel side photograph: thin molded skin with deeper continuous perimeter return; not exact part",
+      "url": "https://carpartmall.com/products/2015-2017-hyundai-sonata-center-console-shifter-bezel-w-cup-holder-oem",
+      "image": "https://carpartmall.com/cdn/shop/files/cfa9f8c9-29e4-50c3-8ed3-cdbfb133541f.webp?v=1763049072&width=1445"
+    },
+    {
+      "id": "analog-tacoma-side",
+      "type": "construction-analog",
+      "label": "2005\u201311 Tacoma OEM shifter bezel actual side: curved side skirt and rolled lip; different layout",
+      "url": "https://www.biggsmotoring.com/products/2005-2011-toyota-tacoma-center-console-gear-shifter-cup-holder-trim-58822-ad010",
+      "image": "https://www.biggsmotoring.com/cdn/shop/products/57_5a1ebe66-8621-4a6e-ae01-b325462036b6_1024x1024.jpg?v=1589717338"
+    },
+    {
+      "id": "analog-gm-underside",
+      "type": "construction-analog",
+      "label": "GM genuine 85554449 actual underside: recess backs, molded returns and ribs; mounting features not transferable",
+      "url": "https://parts.gmc.com/product/gm-genuine-parts-very-dark-atmosphere-front-floor-console-rear-cup-holder-85554449",
+      "image": "https://ecommerce-assets.ext.gm.com/assets/products/images/85554449_Alternate1.jpg"
+    },
+    {
+      "id": "analog-mustang-depth",
+      "type": "construction-analog",
+      "label": "Daniel Carpenter Mustang reproduction cup dimensions approximately 85.7 mm wide \u00d7 63.5 mm deep; plausibility only",
+      "url": "https://lmr.com/item/LRS-6104490B/mustang-cup-holder-console-panel-black-dcr-87-93"
+    },
+    {
+      "id": "molding-radii-draft",
+      "type": "engineering-guidance",
+      "label": "Protolabs molded-part design: draft, radii, smooth transitions and consistent wall thickness",
+      "url": "https://www.protolabs.com/resources/design-tips/injection-molding-basics/"
+    },
+    {
+      "id": "thermoform-radii-draft",
+      "type": "engineering-guidance",
+      "label": "General Plastics thermoforming guide: taper and generous radii improve formability; exact process unknown",
+      "url": "https://www.genplas.com/resources/thermoforming-design-guide/"
+    },
+    {
+      "id": "side-envelope-audit",
+      "type": "derived-comparison",
+      "label": "Baseline GLB vs AI-inferred side at 380 mm scale: center waist 8.7 vs 13.8 mm; cup band 60.9 vs 71.7 mm; large pocket 50.5 vs 62.4 mm. Visible envelope, not material thickness or observed physical dimensions."
+    },
+    {
+      "id": "molded-v2",
+      "type": "revision",
+      "label": "V2 returned waist flange, rounded shoulder and filleted tapered well geometry; no physical dimensions confirmed",
+      "path": "../car-center-console-v2/preview/"
+    },
+    {
+      "id": "molded-v2-profile-validation",
+      "type": "validation",
+      "label": "Actual section and preserved silhouette comparison; sampled wall and floor thickness",
+      "path": "../car-center-console-v2/validation-profile.json"
+    }
+  ],
+  "links": [
+    {
+      "source": "original",
+      "target": "overhead",
+      "relation": "derived reference"
+    },
+    {
+      "source": "original",
+      "target": "three-quarter",
+      "relation": "derived reference"
+    },
+    {
+      "source": "original",
+      "target": "side",
+      "relation": "inferred view"
+    },
+    {
+      "source": "original",
+      "target": "underside",
+      "relation": "inferred view"
+    },
+    {
+      "source": "overhead",
+      "target": "silhouette",
+      "relation": "constrains"
+    },
+    {
+      "source": "overhead",
+      "target": "through",
+      "relation": "constrains"
+    },
+    {
+      "source": "three-quarter",
+      "target": "recesses",
+      "relation": "constrains transitions"
+    },
+    {
+      "source": "side",
+      "target": "shell",
+      "relation": "provisional profile"
+    },
+    {
+      "source": "underside",
+      "target": "shell",
+      "relation": "provisional reverse surface"
+    },
+    {
+      "source": "params",
+      "target": "mesh",
+      "relation": "editable geometry"
+    },
+    {
+      "source": "silhouette",
+      "target": "mesh",
+      "relation": "constructs"
+    },
+    {
+      "source": "recesses",
+      "target": "mesh",
+      "relation": "constructs"
+    },
+    {
+      "source": "through",
+      "target": "mesh",
+      "relation": "constructs"
+    },
+    {
+      "source": "shell",
+      "target": "mesh",
+      "relation": "constructs"
+    },
+    {
+      "source": "mesh",
+      "target": "sculta",
+      "relation": "continuous mesh source"
+    },
+    {
+      "source": "sculta",
+      "target": "glb",
+      "relation": "strict export"
+    },
+    {
+      "source": "glb",
+      "target": "checks",
+      "relation": "separate export validation"
+    },
+    {
+      "source": "glb",
+      "target": "visual",
+      "relation": "actual rendered view comparison"
+    },
+    {
+      "source": "glb",
+      "target": "preview",
+      "relation": "interactive orbit"
+    },
+    {
+      "source": "physical",
+      "target": "params",
+      "relation": "measure before fitment"
+    },
+    {
+      "source": "analog-hyundai-sonata-side",
+      "target": "shell",
+      "relation": "supports rolled return; no exact dimensions"
+    },
+    {
+      "source": "analog-tacoma-side",
+      "target": "shell",
+      "relation": "supports variable side skirt; no exact dimensions"
+    },
+    {
+      "source": "analog-gm-underside",
+      "target": "shell",
+      "relation": "supports molded reverse transition; hardware unverified"
+    },
+    {
+      "source": "analog-gm-underside",
+      "target": "recesses",
+      "relation": "supports molded well backs"
+    },
+    {
+      "source": "analog-mustang-depth",
+      "target": "recesses",
+      "relation": "depth plausibility only"
+    },
+    {
+      "source": "molding-radii-draft",
+      "target": "shell",
+      "relation": "design principle"
+    },
+    {
+      "source": "molding-radii-draft",
+      "target": "recesses",
+      "relation": "draft and radii principle"
+    },
+    {
+      "source": "thermoform-radii-draft",
+      "target": "shell",
+      "relation": "forming principle; process unknown"
+    },
+    {
+      "source": "thermoform-radii-draft",
+      "target": "recesses",
+      "relation": "formability principle"
+    },
+    {
+      "source": "side",
+      "target": "side-envelope-audit",
+      "relation": "comparison to inferred reference"
+    },
+    {
+      "source": "glb",
+      "target": "side-envelope-audit",
+      "relation": "section evidence"
+    },
+    {
+      "source": "side-envelope-audit",
+      "target": "shell",
+      "relation": "refinement hypothesis"
+    },
+    {
+      "source": "physical",
+      "target": "analog-gm-underside",
+      "relation": "do not transfer mounting features"
+    },
+    {
+      "source": "side-envelope-audit",
+      "target": "molded-v2",
+      "relation": "motivates bounded visual refinement"
+    },
+    {
+      "source": "analog-hyundai-sonata-side",
+      "target": "molded-v2",
+      "relation": "construction analog"
+    },
+    {
+      "source": "analog-tacoma-side",
+      "target": "molded-v2",
+      "relation": "construction analog"
+    },
+    {
+      "source": "molding-radii-draft",
+      "target": "molded-v2",
+      "relation": "rounded transitions and thin-walled geometry"
+    },
+    {
+      "source": "molded-v2",
+      "target": "molded-v2-profile-validation",
+      "relation": "validated geometry"
+    }
+  ]
+}
