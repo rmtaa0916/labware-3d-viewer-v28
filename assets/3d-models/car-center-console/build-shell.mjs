@@ -62,7 +62,10 @@ const rightOuter=rightPath(full[0],false);
 const centerHoles=[2,3,4].map(i=>full[i+1]).sort((a,b)=>centroid(b)[1]-centroid(a)[1]);
 // The right half of each centered pocket/cutout is an indentation in the centerline,
 // not an overlapping hole. The right cup is the only closed hole in the half deck.
-const rightContour=[...rightOuter,...centerHoles.flatMap(q=>rightPath(q,true))];
+const halfContour=[...rightOuter,...centerHoles.flatMap(q=>rightPath(q,true))];
+// The centerline is an internal symmetry constraint. Sample its long straight
+// intervals at deck spacing so the curved profile has no visible center crease.
+const rightContour=halfContour.flatMap((a,i)=>{let b=halfContour[(i+1)%halfContour.length];if(Math.abs(a[0])>1e-8||Math.abs(b[0])>1e-8)return [a];let n=Math.max(1,Math.ceil(Math.abs(b[1]-a[1])/(p.deckGridSpacing||4)));return Array.from({length:n},(_,j)=>[0,lerp(a[1],b[1],j/n)])});
 const rightCup=full[2];
 let local=[...rightContour,...rightCup],constraints=[];
 for(let [offset,q] of [[0,rightContour],[rightContour.length,rightCup]])for(let i=0;i<q.length;i++)constraints.push([offset+i,offset+(i+1)%q.length]);
