@@ -91,14 +91,14 @@
     {
       "id": "analog-hyundai-sonata-side",
       "type": "construction-analog",
-      "label": "2015\u201317 Sonata OEM bezel side photograph: thin molded skin with deeper continuous perimeter return; not exact part",
+      "label": "2015–17 Sonata OEM bezel side photograph: thin molded skin with deeper continuous perimeter return; not exact part",
       "url": "https://carpartmall.com/products/2015-2017-hyundai-sonata-center-console-shifter-bezel-w-cup-holder-oem",
       "image": "https://carpartmall.com/cdn/shop/files/cfa9f8c9-29e4-50c3-8ed3-cdbfb133541f.webp?v=1763049072&width=1445"
     },
     {
       "id": "analog-tacoma-side",
       "type": "construction-analog",
-      "label": "2005\u201311 Tacoma OEM shifter bezel actual side: curved side skirt and rolled lip; different layout",
+      "label": "2005–11 Tacoma OEM shifter bezel actual side: curved side skirt and rolled lip; different layout",
       "url": "https://www.biggsmotoring.com/products/2005-2011-toyota-tacoma-center-console-gear-shifter-cup-holder-trim-58822-ad010",
       "image": "https://www.biggsmotoring.com/cdn/shop/products/57_5a1ebe66-8621-4a6e-ae01-b325462036b6_1024x1024.jpg?v=1589717338"
     },
@@ -112,7 +112,7 @@
     {
       "id": "analog-mustang-depth",
       "type": "construction-analog",
-      "label": "Daniel Carpenter Mustang reproduction cup dimensions approximately 85.7 mm wide \u00d7 63.5 mm deep; plausibility only",
+      "label": "Daniel Carpenter Mustang reproduction cup dimensions approximately 85.7 mm wide × 63.5 mm deep; plausibility only",
       "url": "https://lmr.com/item/LRS-6104490B/mustang-cup-holder-console-panel-black-dcr-87-93"
     },
     {
@@ -174,7 +174,7 @@
     {
       "id": "analog-chevrolet-spark-console",
       "type": "construction-analog",
-      "label": "2013\u201315 Chevrolet Spark front floor-console trim: removed panel shows the transition between the cup wells and shifter opening.",
+      "label": "2013–15 Chevrolet Spark front floor-console trim: removed panel shows the transition between the cup wells and shifter opening.",
       "url": "https://www.ggpart.com/products/chevy-spark-2013-2015-used-center-front-floor-console-shifter-trim-cup-holders",
       "image": "https://www.ggpart.com/cdn/shop/products/203495927274-3_grande.jpg?v=1642136457"
     },
@@ -188,7 +188,7 @@
     {
       "id": "analog-silverado-manual-bezel",
       "type": "construction-analog",
-      "label": "2003\u201306 Silverado custom 3D-printed ABS bezel: deep cup wells alongside a rectangular manual-shifter boot opening.",
+      "label": "2003–06 Silverado custom 3D-printed ABS bezel: deep cup wells alongside a rectangular manual-shifter boot opening.",
       "url": "https://www.etsy.com/listing/1881621559/03-06-silverado-manual-swap-console",
       "image": "https://i.etsystatic.com/57961733/r/il/7c14c1/6729999041/il_fullxfull.6729999041_ds05.jpg"
     },
@@ -202,13 +202,13 @@
     {
       "id": "detail-rails",
       "type": "visual-refinement",
-      "label": "Observed original twin raised rails flowing into center cutout and cup lobes; narrower 14.5\u201330mm transition and independent 1.9mm crest are provisional visual estimates; finer 2.7mm deck sampling suppresses faceted crest highlights",
+      "label": "Observed original twin raised rails flowing into center cutout and cup lobes; narrower 14.5–30mm transition and independent 1.9mm crest are provisional visual estimates; finer 2.7mm deck sampling suppresses faceted crest highlights",
       "status": "reference-grounded candidate; not dimensional evidence"
     },
     {
       "id": "detail-cup-wells",
       "type": "visual-refinement",
-      "label": "Observed broad molded lip and closed recessed cup floors; larger 1.15mm crown (same \u00d875 opening) and .80 floor scale plus smooth draft and quarter-circle floor fillet; dimensions provisional",
+      "label": "Observed broad molded lip and closed recessed cup floors; larger 1.15mm crown (same Ø75 opening) and .80 floor scale plus smooth draft and quarter-circle floor fillet; dimensions provisional",
       "status": "reference-grounded candidate; not dimensional evidence"
     },
     {
@@ -238,13 +238,13 @@
     {
       "id": "refine-six-detail-validation",
       "type": "validation",
-      "label": "PASS exact 290\u00d7380\u00d775mm, 0 bad edges, 1379 mirrored ray samples zero drift, 4 closed recess floors and open center, strict Sculta and identical exported GLB SHA; matched-camera four-view Blender visual review passed after rejecting rougher candidate",
+      "label": "PASS exact 290×380×75mm, 0 bad edges, 1379 mirrored ray samples zero drift, 4 closed recess floors and open center, strict Sculta and identical exported GLB SHA; matched-camera four-view Blender visual review passed after rejecting rougher candidate",
       "path": "six-detail-before-after.jpg"
     },
     {
       "id": "analog-5-0-resto-mustang-cup",
       "type": "published-comparator-dimensions",
-      "label": "5.0 Resto 1987\u201393 Mustang aftermarket cup-holder panel: published cup opening width 2.95 in (74.93 mm), depth 1.98 in (50.29 mm). Different vehicle/part; not target measurements.",
+      "label": "5.0 Resto 1987–93 Mustang aftermarket cup-holder panel: published cup opening width 2.95 in (74.93 mm), depth 1.98 in (50.29 mm). Different vehicle/part; not target measurements.",
       "url": "https://lmr.com/item/LRS-04490D-K/mustang-cup-holder-console-panel-black-87-93",
       "dimensions_mm": {
         "opening_width": 74.93,
@@ -264,7 +264,7 @@
     {
       "id": "guidance-abs-nominal-wall",
       "type": "engineering-guidance",
-      "label": "Protolabs general ABS molding guidance: consistent nominal wall thickness approximately 1\u20133.5 mm and appropriate draft/radii; illustrative material/process guidance only, not actual target material or wall measurement.",
+      "label": "Protolabs general ABS molding guidance: consistent nominal wall thickness approximately 1–3.5 mm and appropriate draft/radii; illustrative material/process guidance only, not actual target material or wall measurement.",
       "urls": [
         "https://www.protolabs.com/resources/design-tips/leveraging-low-volume-injection-molding/",
         "https://www.protolabs.com/en-gb/resources/guides-and-trend-reports/prototype-to-production/",
@@ -274,7 +274,7 @@
     {
       "id": "side-fit-hypothesis-20261224",
       "type": "provisional-design-hypothesis",
-      "label": "Reasonable visual-model side estimate grounded in comparator automotive console cup dimensions, molding principles and actual owner's overhead image; all target estimates are hypotheses, not measured specifications or fit standard. Selected visual release retains the nominal envelope. Envelope 380\u00d7290\u00d775 mm; cup \u00d875 mm, depth 50\u201360 (56 current); large pocket 35\u201345 (42 current); small pocket 25\u201335 (33 current); central depression 8\u201312 (selected 10; previous 13); center skirt/return ~8\u201313; nominal wall 3.2. No invented tabs or mounting features.",
+      "label": "Reasonable visual-model side estimate grounded in comparator automotive console cup dimensions, molding principles and actual owner's overhead image; all target estimates are hypotheses, not measured specifications or fit standard. Selected visual release retains the nominal envelope. Envelope 380×290×75 mm; cup Ø75 mm, depth 50–60 (56 current); large pocket 35–45 (42 current); small pocket 25–35 (33 current); central depression 8–12 (selected 10; previous 13); center skirt/return ~8–13; nominal wall 3.2. No invented tabs or mounting features.",
       "ranges_mm": {
         "envelope_length_width_height": [
           380,
@@ -314,7 +314,7 @@
     {
       "id": "sidefit-10mm-candidate-20261224",
       "type": "selected-validated-visual-release",
-      "label": "Selected 10 mm channel release (owner approved): center return 9\u201311 mm, gradual activation/taper, same nominal 380\u00d7290\u00d775 mm, \u00d875 cup opening, 56 mm cup depth, exact planar footprint and no invented mounts. Strict Sculta 0.4.7 PASS; 1 connected watertight GLB, 82,112 triangles, 41,056 welded vertices, 0 bad edges, 1,379 mirrored ray samples with zero count/height differences, 0 mm outline drift, open through-cutout and 4 closed floors, sampled cup wall min 3.511 mm and floor min 3.2432 mm. Verified both tablet and cloud; matched side and 3/4 model renders inspected. Not physical fitment.",
+      "label": "Selected 10 mm channel release (owner approved): center return 9–11 mm, gradual activation/taper, same nominal 380×290×75 mm, Ø75 cup opening, 56 mm cup depth, exact planar footprint and no invented mounts. Strict Sculta 0.4.7 PASS; 1 connected watertight GLB, 82,112 triangles, 41,056 welded vertices, 0 bad edges, 1,379 mirrored ray samples with zero count/height differences, 0 mm outline drift, open through-cutout and 4 closed floors, sampled cup wall min 3.511 mm and floor min 3.2432 mm. Verified both tablet and cloud; matched side and 3/4 model renders inspected. Not physical fitment.",
       "candidate_glb_sha256": "c3e252afe942f9dbc59e73ed51bd4a271ae0b55a031e2354e333b241e74d6518",
       "status": "selected for canonical gallery; strict and mesh QA passed; not physical fitment",
       "previous_production_glb_sha256": "5a6c2f9134e4869c19986e72eec89755d61c03a811214406fc19cc65b75e9883",
@@ -323,14 +323,14 @@
     {
       "id": "sidefit-technical-sections-20261224",
       "type": "technical-reference",
-      "label": "Vector drawing derived from baseline and candidate CAD meshes: orthogonal projected side envelope, longitudinal section x=0, transverse waist y=+60.1 mm and cup wells y=\u2212118 mm, all in model millimeters. No actual side photograph or physical scan. Pre-release diagram overlays previous production (13 mm) and subsequently selected release (10 mm), with comparator references; side projection is not solid-wall thickness.",
+      "label": "Vector drawing derived from baseline and candidate CAD meshes: orthogonal projected side envelope, longitudinal section x=0, transverse waist y=+60.1 mm and cup wells y=−118 mm, all in model millimeters. No actual side photograph or physical scan. Pre-release diagram overlays previous production (13 mm) and subsequently selected release (10 mm), with comparator references; side projection is not solid-wall thickness.",
       "path": "../../3d-references/car-center-console/sidefit-technical-sections.svg",
       "status": "pre-release technical comparison retained; existing side.webp unchanged"
     },
     {
       "id": "sidefit-model-section-values-20261224",
       "type": "measured-model-geometry",
-      "label": "CAD mesh measurements: at waist y=+60.1 mm, crest 53.8045 mm, previous-production center top 33.3688 and selected 36.4093 mm; crest-to-center 20.4357\u219217.3952 mm. At y=0, complete vertical section envelope 23.5786\u219220.5381 mm. Input channel parameter 13\u219210 mm is not the same as crest-to-center or material thickness. These are model-derived, not physical dimensions.",
+      "label": "CAD mesh measurements: at waist y=+60.1 mm, crest 53.8045 mm, previous-production center top 33.3688 and selected 36.4093 mm; crest-to-center 20.4357→17.3952 mm. At y=0, complete vertical section envelope 23.5786→20.5381 mm. Input channel parameter 13→10 mm is not the same as crest-to-center or material thickness. These are model-derived, not physical dimensions.",
       "measurements_mm": {
         "waist_station_y": 60.1,
         "rail_crest": 53.804516,
@@ -348,7 +348,7 @@
     {
       "id": "abs-molding-window-20261224",
       "type": "engineering-guidance",
-      "label": "Protolabs ABS injection molding recommends 1.143\u20133.556 mm wall thickness. This brackets 3.2 mm; range is manufacturing guidance, not target-part thickness nor FDM specification.",
+      "label": "Protolabs ABS injection molding recommends 1.143–3.556 mm wall thickness. This brackets 3.2 mm; range is manufacturing guidance, not target-part thickness nor FDM specification.",
       "url": "https://www.protolabs.com/en-gb/services/injection-moulding/abs/",
       "wall_range_mm": [
         1.143,
@@ -358,7 +358,7 @@
     {
       "id": "pp-interior-trim-experiment-20261224",
       "type": "published-comparator-dimensions",
-      "label": "Nutini et al., Polymers 2023, industrial automotive interior trim 800\u00d7300 mm, unexpanded 2.0 mm, core-back foamed specimens 2.4, 3.0, 3.2 mm; different material, process and part; not target measurements.",
+      "label": "Nutini et al., Polymers 2023, industrial automotive interior trim 800×300 mm, unexpanded 2.0 mm, core-back foamed specimens 2.4, 3.0, 3.2 mm; different material, process and part; not target measurements.",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9961383/",
       "doi": "10.3390/polym15040936",
       "alternate_url": "https://www.mdpi.com/2073-4360/15/4/936",
@@ -424,7 +424,7 @@
     {
       "id": "vios-ph-gen2-at-epc",
       "type": "vehicle-catalog-comparator",
-      "label": "2007\u20132013 Vios automatic PH 58804-0D030-B0 narrow shifter trim catalog/diagram, not equivalent to broad two-cup insert; no dimensional measurements.",
+      "label": "2007–2013 Vios automatic PH 58804-0D030-B0 narrow shifter trim catalog/diagram, not equivalent to broad two-cup insert; no dimensional measurements.",
       "url": "https://toyotaepc.com/toyota/vios/GR/console-box-bracket?model_dir=149320",
       "image": "https://toyotaepc.com/diagrams/GR_B1/582947E.webp"
     },
@@ -437,7 +437,12 @@
     {
       "id": "vehicle-targets-fit-unverified-20261224",
       "type": "unverified-fitment",
-      "label": "Owner target candidates: Philippine Crosswind manual pre-2015 and Toyota Vios automatic pre-2015; exact model year/variant unknown. Current 380\u00d7290\u00d775 mm envelope, tapered 105\u00d785\u2013100 mm shifter cutout, 56mm cup depth and 3.2mm wall remain provisional; actual console contours, seat gap, full gear/selector travel, brake controls, pocket clearance and attachment measurements required. No claim one part fits both."
+      "label": "Owner target candidates: Philippine Crosswind manual pre-2015 and Toyota Vios automatic pre-2015; exact model year/variant unknown. Current 380×290×75 mm envelope, tapered 105×85–100 mm shifter cutout, 56mm cup depth and 3.2mm wall remain provisional; actual console contours, seat gap, full gear/selector travel, brake controls, pocket clearance and attachment measurements required. No claim one part fits both."
+    },
+    {
+      "id": "five-detail-continuity-20261224",
+      "type": "visual-refinement",
+      "label": "Actual owner photo and same-camera GLB comparison inform smoother rail shoulders, molded cup and pocket collars, more matte nonmetallic finish, and a rounded 7mm outward central-aperture return. Exact nominal shell and openings unchanged; return depth inferred."
     }
   ],
   "links": [
@@ -985,6 +990,36 @@
       "source": "vehicle-targets-fit-unverified-20261224",
       "target": "recesses",
       "relation": "verify cup and pocket interference with seats and brake"
+    },
+    {
+      "source": "five-detail-continuity-20261224",
+      "target": "central-channel-actual-photo",
+      "relation": "original silhouette and depressed channel"
+    },
+    {
+      "source": "five-detail-continuity-20261224",
+      "target": "through",
+      "relation": "rounded return stays outside tapered mouth"
+    },
+    {
+      "source": "five-detail-continuity-20261224",
+      "target": "detail-rails",
+      "relation": "remove abrupt amplitude jump in rail height"
+    },
+    {
+      "source": "five-detail-continuity-20261224",
+      "target": "recesses",
+      "relation": "blend surrounding collars without changing apertures or floor depths"
+    },
+    {
+      "source": "five-detail-continuity-20261224",
+      "target": "molding-radii-draft",
+      "relation": "consistent molded transitions and nominal wall"
+    },
+    {
+      "source": "five-detail-continuity-20261224",
+      "target": "vehicle-targets-fit-unverified-20261224",
+      "relation": "no transferred fit dimensions or invented mounts"
     }
   ]
 }

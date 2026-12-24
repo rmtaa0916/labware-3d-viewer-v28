@@ -103,7 +103,7 @@ function distContour(x,y){let min=Infinity;for(let i=0;i<outer.length;i++){let a
 // Smooth inward ramp preserves the outside outline; longitudinal taper isolates the cup/pocket floors.
 const sstep=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
 function rawHeight(x,y){
- const d=distContour(x,y),q=y/sy,rail=(y>-65*sy?5.5:1.3)*Math.exp(-Math.pow((d-10)/7,2));
+ const d=distContour(x,y),q=y/sy,rail=lerp(1.3,5.5,sstep((q+94)/56))*Math.exp(-Math.pow((d-10)/7,2));
  const side=sstep((d-p.channelSideStart*sx)/((p.channelSideEnd-p.channelSideStart)*sx));
  const long=sstep((q-p.channelLongitudinalStart)/35)*sstep((p.channelLongitudinalEnd-q)/32);
  // A continuous, separately controlled rail crest aligns with the two observed
@@ -170,14 +170,33 @@ for(let k=0;k<features.length;k++){
  const mouthZ=(x,y)=>a.kind==='cup'?lip:ht(x,y)-.5;
  const smooth=u=>u*u*(3-2*u);
  const lift=a.kind==='through'?p.cutoutRimLift:(a.kind==='cup'?p.cupRimCrown:a.name==='small pocket'?p.smallPocketRimCrown:p.pocketRimCrown);
- for(const u of [.12,.25,.38,.50,.62,.74,.85,.94]){
+ const probeLoop=resample(profile(a,rimWidth(a)*.99));
+  for(const u of [.12,.25,.38,.50,.62,.74,.85,.94]){
   const q=resample(profile(a,rimWidth(a)*(1-u)));
-  const rr=q.map(([x,y],i)=>v(x,y,Math.min(H,lerp(V[A[i]][2],mouthZ(open[i][0],open[i][1]),smooth(u))+lift*Math.pow(Math.sin(Math.PI*u),2))));
+  const rr=q.map(([x,y],i)=>{
+    const z0=V[A[i]][2],z1=mouthZ(open[i][0],open[i][1]),delta=z1-z0;
+    const probe=probeLoop[i];
+    const slope=(ht(...probe)-z0)/.01;
+    const m=delta===0?0:Math.sign(delta)*Math.max(0,Math.min(3*Math.abs(delta),Math.sign(delta)*slope));
+    const z=lerp(z0,z1,smooth(u))+m*u*(1-u)*(1-u)+lift*Math.pow(Math.sin(Math.PI*u),2);
+    return v(x,y,Math.min(H,z))
+   });
   bridge(last,rr);last=rr;
  }
  const mouth=ring(open,mouthZ);bridge(last,mouth);last=mouth;
  if(a.kind==='through'){
-  const wall=ring(open,(x,y)=>ht(x,y)-t+.3);bridge(last,wall);let lo=wall;for(const u of [.16,.33,.55,.76]){const q=resample(profile(a,(f+1)*u));const rr=q.map(([x,y],i)=>v(x,y,lerp(V[wall[i]][2],V[B[i]][2],smooth(u))));bridge(lo,rr);lo=rr;}bridge(lo,B);metrics.push({name:a.name,through:true,dimensions:[a.w,a.topW,a.l]});continue
+  const depth=p.cutoutReturnDepth; if(!(depth>t&&t<rimWidth(a)))throw Error('Invalid cutout return');
+   const zBase=(i)=>V[mouth[i]][2]-depth+t/2;
+   const inner= open.map(([x,y],i)=>v(x,y,zBase(i)));bridge(last,inner);let lo=inner;
+   for(let deg=15;deg<=180;deg+=15){
+     const theta=deg*Math.PI/180,d=t/2*(1-Math.cos(theta)),q=resample(profile(a,d));
+     const rr=q.map(([x,y],i)=>v(x,y,zBase(i)-t/2*Math.sin(theta)));bridge(lo,rr);lo=rr;
+   }
+   for(const u of [.2,.4,.6,.8]){
+     const q=resample(profile(a,t+(rimWidth(a)-t)*smooth(u)));
+     const rr=q.map(([x,y],i)=>v(x,y,lerp(zBase(i),V[B[i]][2],u)));bridge(lo,rr);lo=rr
+   }
+   bridge(lo,B);metrics.push({name:a.name,through:true,dimensions:[a.w,a.topW,a.l],returnDepth:depth});continue
  }
  // Filleted, tapered receptacles (actual depth provisional). Interior and underside are distinct surfaces.
  const floorZ=Math.max(t,lip-a.depth),taper=a.kind==='cup'?p.cupFloorScale:p.pocketFloorScale;

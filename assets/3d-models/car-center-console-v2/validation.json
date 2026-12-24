@@ -147,10 +147,10 @@
     "channelLongitudinalEnd": 140,
     "cutoutRimLift": 1.65,
     "pocketCornerRadius": 8,
-    "cupRimCrown": 1.15,
-    "pocketRimCrown": 0.2,
+    "cupRimCrown": 0.55,
+    "pocketRimCrown": 0,
     "smallPocketRimWidth": 7,
-    "smallPocketRimCrown": 1.95,
+    "smallPocketRimCrown": 1.3,
     "railCrown": 1.9,
     "railCrownOffset": 12,
     "railCrownSigma": 6.5,
@@ -160,6 +160,7 @@
     "pocketFloorScale": 0.86,
     "cupFloorBlend": 0.068,
     "pocketFloorBlend": 0.045,
-    "cutoutCornerRadius": 7
+    "cutoutCornerRadius": 7,
+    "cutoutReturnDepth": 7
   }
 }

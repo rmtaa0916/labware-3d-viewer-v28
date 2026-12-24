@@ -4,10 +4,10 @@
     380,
     75
   ],
-  "vertices": 41056,
-  "triangles": 82112,
+  "vertices": 42352,
+  "triangles": 84704,
   "badEdges": 0,
-  "volumeMm3": 387569.124945479,
+  "volumeMm3": 392293.2244882651,
   "heightScale": 1.0135135135135136,
   "features": [
     {
@@ -57,7 +57,8 @@
         100,
         85,
         105
-      ]
+      ],
+      "returnDepth": 7
     }
   ],
   "parameters": {
@@ -134,10 +135,10 @@
     "channelLongitudinalEnd": 140,
     "cutoutRimLift": 1.65,
     "pocketCornerRadius": 8,
-    "cupRimCrown": 1.15,
-    "pocketRimCrown": 0.2,
+    "cupRimCrown": 0.55,
+    "pocketRimCrown": 0,
     "smallPocketRimWidth": 7,
-    "smallPocketRimCrown": 1.95,
+    "smallPocketRimCrown": 1.3,
     "railCrown": 1.9,
     "railCrownOffset": 12,
     "railCrownSigma": 6.5,
@@ -147,6 +148,7 @@
     "pocketFloorScale": 0.86,
     "cupFloorBlend": 0.068,
     "pocketFloorBlend": 0.045,
-    "cutoutCornerRadius": 7
+    "cutoutCornerRadius": 7,
+    "cutoutReturnDepth": 7
   }
 }
