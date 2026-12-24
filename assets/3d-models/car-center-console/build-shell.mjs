@@ -1,0 +1,107 @@
+import fs from 'node:fs';
+import * as T from 'three';
+const p=JSON.parse(fs.readFileSync(new URL('./parameters.json',import.meta.url)));
+const {length:L,width:W,height:H,shellThickness:t,openingFillet:f,edgeFillet:e}=p;
+if(!(t>0&&p.cupDepth>t&&p.cupDepth+t<H&&p.largePocketDepth+t<H&&p.smallPocketDepth+t<H))throw Error('Invalid depths/thickness');
+const sy=L/380,sx=W/290;
+const V=[],F=[],XY=[];const v=(x,y,z)=>{V.push([x,y,z]);return V.length-1};
+const tri=(a,b,c)=>{if(a!==b&&b!==c&&a!==c)F.push([a,b,c])};
+const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+const signed=(q)=>q.reduce((s,a,i)=>{let b=q[(i+1)%q.length];return s+a[0]*b[1]-b[0]*a[1]},0)/2;
+const orient=(q,ccw)=>((signed(q)>0)===ccw?q:q.slice().reverse());
+const lerp=(a,b,u)=>a+(b-a)*u;
+const bez=(a,b,c,d,u)=>{let w=1-u;return [0,1].map(i=>w*w*w*a[i]+3*w*w*u*b[i]+3*w*u*u*c[i]+u*u*u*d[i])};
+let half=[[0,187]];
+const segment=(b,c,d,n=12)=>{let a=half.at(-1);for(let i=1;i<=n;i++)half.push(bez(a,b,c,d,i/n))};
+// Original photograph silhouette: narrow rounded shoulder, inward waist, broad circular lobes and squared tail.
+segment([35,187],[69,187],[80,188]);segment([90,192],[101,190],[105,178]);
+segment([110,166],[102,131],[97,105]);segment([91,73],[89,38],[89,7]);
+segment([89,-17],[89,-48],[95,-63]);segment([99,-72],[108,-72],[119,-79]);
+segment([136,-90],[145,-103],[145,-119]);segment([145,-140],[132,-156],[113,-160]);
+segment([105,-162],[97,-161],[97,-172]);segment([97,-180],[97,-188],[95,-190],8);
+segment([65,-190],[30,-190],[0,-190],10);
+let outer=[...half,...half.slice(1,-1).reverse().map(q=>[-q[0],q[1]])];
+const xmin=Math.min(...outer.map(x=>x[0])),xmax=Math.max(...outer.map(x=>x[0])),ymin=Math.min(...outer.map(x=>x[1])),ymax=Math.max(...outer.map(x=>x[1]));
+outer=orient(outer.map(([x,y])=>[(x-(xmax+xmin)/2)*W/(xmax-xmin),(y-(ymax+ymin)/2)*L/(ymax-ymin)]),true);
+const centroid=(a)=>a.reduce((s,q)=>[s[0]+q[0]/a.length,s[1]+q[1]/a.length],[0,0]);
+const scaled=(a,c,dx,dy=dx)=>a.map(q=>[c[0]+(q[0]-c[0])*dx,c[1]+(q[1]-c[1])*dy]);
+const inset=scaled(outer,[0,0],1-2*e/W,1-2*e/L);
+function circle(cx,cy,d,n=96){return Array.from({length:n},(_,i)=>[cx+d/2*Math.cos(-2*Math.PI*i/n),cy+d/2*Math.sin(-2*Math.PI*i/n)])}
+function roundRect(cx,cy,w,l,r,topW=w,n=12){
+ // y+ half is narrower for tapered center cutout. Quadratic rounded corners.
+ const pts=[[-w/2,-l/2],[w/2,-l/2],[topW/2,l/2],[-topW/2,l/2]].map(a=>[a[0]+cx,a[1]+cy]);
+ const out=[];for(let i=0;i<4;i++){let q=pts[i],a=pts[(i+3)%4],b=pts[(i+1)%4],u=T.Vector2.prototype;let d1=Math.hypot(a[0]-q[0],a[1]-q[1]),d2=Math.hypot(b[0]-q[0],b[1]-q[1]);
+ let s=[q[0]+(a[0]-q[0])*r/d1,q[1]+(a[1]-q[1])*r/d1],end=[q[0]+(b[0]-q[0])*r/d2,q[1]+(b[1]-q[1])*r/d2];
+ for(let j=0;j<=n;j++){let t=j/n,k=1-t;out.push([k*k*s[0]+2*k*t*q[0]+t*t*end[0],k*k*s[1]+2*k*t*q[1]+t*t*end[1]])}
+ }return orient(out,false)
+}
+const features=[
+ {name:'left cup',cx:-p.cupCenterX*sx,cy:p.cupCenterY*sy,w:p.cupDiameter,l:p.cupDiameter,depth:p.cupDepth,kind:'cup'},
+ {name:'right cup',cx:p.cupCenterX*sx,cy:p.cupCenterY*sy,w:p.cupDiameter,l:p.cupDiameter,depth:p.cupDepth,kind:'cup'},
+ {name:'large pocket',cx:0,cy:p.largePocketCenterY*sy,w:p.largePocketWidth,l:p.largePocketLength,depth:p.largePocketDepth,kind:'rect'},
+ {name:'small pocket',cx:0,cy:p.smallPocketCenterY*sy,w:p.smallPocketWidth,l:p.smallPocketLength,depth:p.smallPocketDepth,kind:'rect'},
+ {name:'center cutout',cx:0,cy:p.cutoutCenterY*sy,w:p.cutoutCupWidth,l:p.cutoutLength,topW:p.cutoutPocketWidth,kind:'through'}
+];
+function profile(a,expand=0,shrink=1){let w=a.w*shrink+2*expand,l=a.l*shrink+2*expand,tw=(a.topW||a.w)*shrink+2*expand;return a.kind==='cup'?circle(a.cx,a.cy,w):roundRect(a.cx,a.cy,w,l,Math.min(p.cornerRadius*shrink+Math.max(0,expand),w/5,l/5),tw,p.curveSegments)}
+const baseLoops=[inset,...features.map(a=>profile(a,f+1))];
+// Triangulate both skins as one continuous perforated deck. Refine the constrained
+// triangulation so the curved height field is sampled instead of stretched across long faces.
+let offset=0;let loops=baseLoops.map(q=>q.map(a=>{XY.push(a);return offset++}));
+let tf=T.ShapeUtils.triangulateShape(baseLoops[0].map(a=>new T.Vector2(...a)),baseLoops.slice(1).map(q=>q.map(a=>new T.Vector2(...a)))).map(q=>cross(XY[q[0]],XY[q[1]],XY[q[2]])>0?q:[q[0],q[2],q[1]]);
+for(let j=0;j<p.subdivide;j++){
+ let cache=new Map();function mid(a,b){let k=a<b?a+':'+b:b+':'+a;if(!cache.has(k)){let x=XY[a],y=XY[b];cache.set(k,XY.length);XY.push([(x[0]+y[0])/2,(x[1]+y[1])/2])}return cache.get(k)}
+ tf=tf.flatMap(([a,b,c])=>{let d=mid(a,b),e=mid(b,c),f=mid(c,a);return [[a,d,f],[d,b,e],[f,e,c],[d,e,f]]});
+ loops=loops.map(q=>q.flatMap((a,i)=>[a,mid(a,q[(i+1)%q.length])]));
+}
+function resample(loop){for(let j=0;j<p.subdivide;j++)loop=loop.flatMap((a,i)=>{let b=loop[(i+1)%loop.length];return [a,[(a[0]+b[0])/2,(a[1]+b[1])/2]]});return loop}
+function depthProfile(y){let q=y/sy;let nodes=[[-190,50],[-160,53],[-118,p.cupDepth+t+1],[-72,54],[0,46],[65,50],[110,61],[160,71],[190,70]];
+ for(let i=1;i<nodes.length;i++)if(q<=nodes[i][0]){let a=nodes[i-1],b=nodes[i],u=Math.max(0,Math.min(1,(q-a[0])/(b[0]-a[0])));u=u*u*(3-2*u);return lerp(a[1],b[1],u)*H/75}
+ return nodes.at(-1)[1]*H/75
+}
+function distContour(x,y){let min=Infinity;for(let i=0;i<outer.length;i++){let a=outer[i],b=outer[(i+1)%outer.length],dx=b[0]-a[0],dy=b[1]-a[1],u=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));min=Math.min(min,Math.hypot(x-a[0]-u*dx,y-a[1]-u*dy))}return min}
+function rawHeight(x,y){let d=distContour(x,y),rail=(y>-65*sy?3.4:1.1)*Math.exp(-Math.pow((d-10)/5.5,2));return depthProfile(y)+rail}
+// Enhance reference-derived edge roll and keep precisely the requested overall height.
+let raw=XY.map(([x,y])=>rawHeight(x,y)),shift=H-Math.max(...raw);
+const ht=(x,y)=>rawHeight(x,y)+shift;
+let tops=XY.map(([x,y])=>v(x,y,ht(x,y))),bottoms=XY.map(([x,y])=>v(x,y,ht(x,y)-t));
+for(let [a,b,c] of tf){tri(tops[a],tops[b],tops[c]);tri(bottoms[a],bottoms[c],bottoms[b])}
+function bridge(a,b,flip=false){if(a.length!==b.length)throw Error('Loop mismatch '+a.length+'/'+b.length);for(let i=0;i<a.length;i++){let j=(i+1)%a.length;if(!flip){tri(a[i],b[i],a[j]);tri(a[j],b[i],b[j])}else{tri(a[i],a[j],b[i]);tri(a[j],b[j],b[i])}}}
+function ring(coords,fn){return coords.map(([x,y])=>v(x,y,fn(x,y)))}
+let outerFull=resample(outer);let edgeMid=ring(outerFull,(x,y)=>Math.min(H,ht(x,y)-t/2));bridge(loops[0].map(i=>tops[i]),edgeMid);bridge(edgeMid,loops[0].map(i=>bottoms[i]));
+function floorCap(ids,positive){let q=ids.map(i=>new T.Vector2(V[i][0],V[i][1]));for(let a of T.ShapeUtils.triangulateShape(q,[])){let ids3=a.map(i=>ids[i]);if((cross(...ids3.map(i=>V[i]))>0)!==positive)ids3.reverse();tri(...ids3)}}
+const metrics=[];
+for(let k=0;k<features.length;k++){
+ const a=features[k],loop=loops[k+1],A=loop.map(i=>tops[i]),B=loop.map(i=>bottoms[i]),lip= a.kind==='cup'?p.cupDepth+t+1 : ht(a.cx,a.cy);
+ const open=resample(profile(a,0)),outerBlend=resample(profile(a,f+1));
+ let last=A;
+ const lipRing=ring(resample(profile(a,0.8)),(x,y)=>a.kind==='cup'?Math.min(H,lip+.7):Math.min(H,ht(x,y)+.6));bridge(last,lipRing);last=lipRing;
+ const mouth=ring(open,(x,y)=>a.kind==='cup'?lip:ht(x,y)-.5);bridge(last,mouth);last=mouth;
+ if(a.kind==='through'){
+  const wall=ring(open,(x,y)=>ht(x,y)-t+.3);bridge(last,wall);bridge(wall,B);metrics.push({name:a.name,through:true,dimensions:[a.w,a.topW,a.l]});continue
+ }
+ // Filleted, tapered receptacles (actual depth provisional). Interior and underside are distinct surfaces.
+ const floorZ=Math.max(t,lip-a.depth),taper=a.kind==='cup'?.86:.87;
+ for(let [u,scale] of [[.04,.99],[.26,.97],[.62,.93],[.91,taper+.035],[.98,taper+.012],[1,taper]]){
+  const coords=resample(profile(a,0,scale)),rr=ring(coords,(x,y)=>lerp(a.kind==='cup'?lip:ht(x,y)-.5,floorZ,u));bridge(last,rr);last=rr;
+ }floorCap(last,true);
+ let exterior=B;
+ for(let [u,scale] of [[.1,1],[.35,.97],[.72,.91],[.95,taper+.025],[1,taper]]){
+  const coords=resample(profile(a,t,scale)),rr=ring(coords,(x,y)=>lerp(ht(x,y)-t,floorZ-t,u));bridge(exterior,rr,true);exterior=rr
+ }floorCap(exterior,false);
+ metrics.push({name:a.name,opening:[a.w,a.l],bottom:floorZ,outerBottom:floorZ-t,depth:a.depth})
+}
+// Overall height placeholder, and exactly Z=0 at bottom; shift only if needed.
+const zz=V.map(v=>v[2]),zmin=Math.min(...zz),zmax=Math.max(...zz),zs=H/(zmax-zmin);
+for(let q of V)q[2]=(q[2]-zmin)*zs;
+const edgeCount=new Map();let volume=0;
+for(let [a,b,c] of F){let x=V[a],y=V[b],z=V[c];volume+=(x[0]*(y[1]*z[2]-y[2]*z[1])+x[1]*(y[2]*z[0]-y[0]*z[2])+x[2]*(y[0]*z[1]-y[1]*z[0]))/6;
+ for(let [i,j] of [[a,b],[b,c],[c,a]]){let key=i<j?i+':'+j:j+':'+i;let q=edgeCount.get(key)||[0,0];q[0]++;q[1]+=i<j?1:-1;edgeCount.set(key,q)}
+}
+if(volume<0)for(let f of F)f.reverse();
+let bad=[...edgeCount.values()].filter(q=>q[0]!==2||q[1]!==0).length;
+if(bad)throw Error('Non-manifold or inconsistent edge count '+bad);
+const extent=[0,1,2].map(i=>Math.max(...V.map(q=>q[i]))-Math.min(...V.map(q=>q[i])));
+let obj='# Millimeter parametric shell, reference-derived continuous manifold\n'+V.map(q=>'v '+q.map(x=>x.toFixed(7)).join(' ')).join('\n')+'\n'+F.map(q=>'f '+q.map(i=>i+1).join(' ')).join('\n')+'\n';
+fs.writeFileSync('console-shell.obj',obj);
+fs.writeFileSync('mesh-check.json',JSON.stringify({extent,vertices:V.length,triangles:F.length,badEdges:bad,volumeMm3:Math.abs(volume),heightScale:zs,features:metrics,parameters:p},null,2));
+console.log('MESH',extent.map(x=>x.toFixed(3)),V.length,F.length,'badEdges',bad);

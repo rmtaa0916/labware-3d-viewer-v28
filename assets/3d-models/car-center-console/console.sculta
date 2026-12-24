@@ -1,0 +1,4 @@
+# Editable source assembly: build-shell.mjs + parameters.json generate the verified mm shell.
+# Editable dimensions are kept in parameters.json, regenerate before evaluating this source.
+# A single connected imported shell; Sculta handles material, mesh invariants and export.
+console = load("console-shell.obj") | scale(0.001) | material(color=(0.075,0.078,0.080),roughness=0.84,metallic=0.0) | smooth(angle=55)
