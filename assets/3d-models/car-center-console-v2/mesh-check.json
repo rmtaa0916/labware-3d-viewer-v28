@@ -4,10 +4,10 @@
     380,
     75
   ],
-  "vertices": 27786,
-  "triangles": 55572,
+  "vertices": 30666,
+  "triangles": 61332,
   "badEdges": 0,
-  "volumeMm3": 388258.5517477886,
+  "volumeMm3": 389584.7375072667,
   "heightScale": 1.0135135135135136,
   "features": [
     {
@@ -132,6 +132,11 @@
     "channelSideEnd": 32,
     "channelLongitudinalStart": -100,
     "channelLongitudinalEnd": 120,
-    "cutoutRimLift": 1.5
+    "cutoutRimLift": 1.5,
+    "pocketCornerRadius": 7.5,
+    "cupRimCrown": 0.65,
+    "pocketRimCrown": 0.55,
+    "smallPocketRimWidth": 6,
+    "smallPocketRimCrown": 1.7
   }
 }

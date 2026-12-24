@@ -6,8 +6,8 @@
   ],
   "components": 1,
   "bad_edges": 0,
-  "triangles": 55572,
-  "vertices_welded": 27786,
+  "triangles": 61332,
+  "vertices_welded": 30666,
   "ray_hits_mm": {
     "cutout": [],
     "leftCup": [

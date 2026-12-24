@@ -37,3 +37,7 @@ Measured from the source mesh, center-waist vertical envelope is 15.4 mm vs V1 8
 ## Recessed center channel
 
 The actual original photo shows a molded recessed channel surrounding the open center, not a flat deck. The current same asset now uses an editable 13 mm provisional central depression, 13–32 mm smooth inward transition, longitudinal blend and 1.5 mm nominal rounded cutout bead. No new physical measurements or mounting geometry are inferred. The attached channel-side-section.png is a diagram of actual before/after mesh cross-sections, not a photograph. See channel-validation.json.
+
+## Realism polish
+
+The same console now uses convex shoulder crowns, 7.5 mm pocket corner radii (provisional), and 6 mm small-pocket lip with 1.7 mm crest. Cup openings, cutout and four closed recesses remain. The portable Sculta GLB has dark charcoal matte nonmetallic PBR material; the interactive viewer additionally applies faint procedural micropattern via mipmapped triplanar grain and a single static hardware shadow map to recover true cavity shading without multiplying geometry. Grain is a visual material estimate, not measured mold texture; the GLB has the calibrated base material but not the viewer-only procedural texture. The visual comparison uses the same camera presets; generated side and underside remain inferred.

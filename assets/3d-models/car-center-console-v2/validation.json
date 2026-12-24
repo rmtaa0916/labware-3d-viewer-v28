@@ -145,6 +145,11 @@
     "channelSideEnd": 32,
     "channelLongitudinalStart": -100,
     "channelLongitudinalEnd": 120,
-    "cutoutRimLift": 1.5
+    "cutoutRimLift": 1.5,
+    "pocketCornerRadius": 7.5,
+    "cupRimCrown": 0.65,
+    "pocketRimCrown": 0.55,
+    "smallPocketRimWidth": 6,
+    "smallPocketRimCrown": 1.7
   }
 }

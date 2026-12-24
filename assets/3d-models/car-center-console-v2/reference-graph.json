@@ -154,6 +154,22 @@
       "type": "validation",
       "label": "13 mm provisional smooth channel depression, actual exported mesh sections and validation",
       "path": "channel-side-section.png"
+    },
+    {
+      "id": "polish-material-optics",
+      "type": "workflow",
+      "label": "Sculta opaque polymer material: charcoal nonmetal, roughness .76; physically shaded recesses, subtle mipmapped procedural grain in mobile viewer"
+    },
+    {
+      "id": "polish-rim-inspection",
+      "type": "workflow",
+      "label": "Convex shoulder crowns and rounded pocket corners with prominent small-pocket rim; actual reference photo and dimensional/strict checks"
+    },
+    {
+      "id": "polish-view-inspection",
+      "type": "validation",
+      "label": "Native four-view matched camera comparison and actual oblique detail; exact source export and mobile renderer",
+      "path": "before-after.png"
     }
   ],
   "links": [
@@ -356,6 +372,21 @@
       "source": "molded-v2",
       "target": "channel-section-check",
       "relation": "refines existing model in place"
+    },
+    {
+      "source": "central-channel-actual-photo",
+      "target": "polish-rim-inspection",
+      "relation": "visible molded curvature"
+    },
+    {
+      "source": "polish-material-optics",
+      "target": "polish-view-inspection",
+      "relation": "validate appearance under matched camera"
+    },
+    {
+      "source": "polish-rim-inspection",
+      "target": "polish-view-inspection",
+      "relation": "validate geometry and image together"
     }
   ]
 }

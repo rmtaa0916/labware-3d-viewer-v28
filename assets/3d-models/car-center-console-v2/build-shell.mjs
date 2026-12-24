@@ -44,8 +44,9 @@ const features=[
  {name:'small pocket',cx:0,cy:p.smallPocketCenterY*sy,w:p.smallPocketWidth,l:p.smallPocketLength,depth:p.smallPocketDepth,kind:'rect'},
  {name:'center cutout',cx:0,cy:p.cutoutCenterY*sy,w:p.cutoutCupWidth,l:p.cutoutLength,topW:p.cutoutPocketWidth,kind:'through'}
 ];
-function profile(a,expand=0,shrink=1){let w=a.w*shrink+2*expand,l=a.l*shrink+2*expand,tw=(a.topW||a.w)*shrink+2*expand;return a.kind==='cup'?circle(a.cx,a.cy,w):roundRect(a.cx,a.cy,w,l,Math.min(p.cornerRadius*shrink+Math.max(0,expand),w/5,l/5),tw,p.curveSegments)}
-const baseLoops=[inset,...features.map(a=>profile(a,f+1))];
+function profile(a,expand=0,shrink=1){let w=a.w*shrink+2*expand,l=a.l*shrink+2*expand,tw=(a.topW||a.w)*shrink+2*expand;return a.kind==='cup'?circle(a.cx,a.cy,w):roundRect(a.cx,a.cy,w,l,Math.min((a.kind==="rect"?p.pocketCornerRadius:p.cornerRadius)*shrink+Math.max(0,expand),w/5,l/5),tw,p.curveSegments)}
+const rimWidth=a=>a.name==="small pocket"?p.smallPocketRimWidth:f+1;
+const baseLoops=[inset,...features.map(a=>profile(a,rimWidth(a)))];
 // Triangulate both skins as one continuous perforated deck. Refine the constrained
 // triangulation so the curved height field is sampled instead of stretched across long faces.
 function splitAxis(q){return q.flatMap((a,i)=>{let b=q[(i+1)%q.length];return a[0]*b[0]<-1e-12?[a,[0,lerp(a[1],b[1],a[0]/(a[0]-b[0]))]]:[a]})}
@@ -155,20 +156,16 @@ for(let k=0;k<features.length;k++){
  const open=resample(profile(a,0)),outerBlend=resample(profile(a,f+1));
  let last=A;
  const mouthZ=(x,y)=>a.kind==='cup'?lip:ht(x,y)-.5;
- if(a.kind==='through'){
-  const shoulder=ring(resample(profile(a,2.2)),(x,y)=>Math.min(H,ht(x,y)+p.cutoutRimLift*.70));bridge(last,shoulder);last=shoulder;
-  const lipRing=ring(resample(profile(a,.8)),(x,y)=>Math.min(H,ht(x,y)+p.cutoutRimLift));bridge(last,lipRing);last=lipRing;
- }else{
-  const sm=u=>u*u*(3-2*u);
-  for(const u of [.18,.36,.56,.74,.88]){
-   const q=resample(profile(a,(f+1)*(1-u)));
-   const rr=q.map(([x,y],i)=>v(x,y,lerp(V[A[i]][2],mouthZ(open[i][0],open[i][1]),sm(u))));
-   bridge(last,rr);last=rr;
-  }
+ const smooth=u=>u*u*(3-2*u);
+ const lift=a.kind==='through'?p.cutoutRimLift:(a.kind==='cup'?p.cupRimCrown:a.name==='small pocket'?p.smallPocketRimCrown:p.pocketRimCrown);
+ for(const u of [.12,.25,.38,.50,.62,.74,.85,.94]){
+  const q=resample(profile(a,rimWidth(a)*(1-u)));
+  const rr=q.map(([x,y],i)=>v(x,y,Math.min(H,lerp(V[A[i]][2],mouthZ(open[i][0],open[i][1]),smooth(u))+lift*Math.pow(Math.sin(Math.PI*u),2))));
+  bridge(last,rr);last=rr;
  }
  const mouth=ring(open,mouthZ);bridge(last,mouth);last=mouth;
  if(a.kind==='through'){
-  const wall=ring(open,(x,y)=>ht(x,y)-t+.3);bridge(last,wall);bridge(wall,B);metrics.push({name:a.name,through:true,dimensions:[a.w,a.topW,a.l]});continue
+  const wall=ring(open,(x,y)=>ht(x,y)-t+.3);bridge(last,wall);let lo=wall;for(const u of [.16,.33,.55,.76]){const q=resample(profile(a,(f+1)*u));const rr=q.map(([x,y],i)=>v(x,y,lerp(V[wall[i]][2],V[B[i]][2],smooth(u))));bridge(lo,rr);lo=rr;}bridge(lo,B);metrics.push({name:a.name,through:true,dimensions:[a.w,a.topW,a.l]});continue
  }
  // Filleted, tapered receptacles (actual depth provisional). Interior and underside are distinct surfaces.
  const floorZ=Math.max(t,lip-a.depth),taper=a.kind==='cup'?.86:.87;
