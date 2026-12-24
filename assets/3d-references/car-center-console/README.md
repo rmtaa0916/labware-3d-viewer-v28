@@ -68,3 +68,28 @@ This documentation pass publishes only the technical vector drawing and its evid
 ### Selected live configuration
 
 Following visual review, the owner selected the 10 mm channel candidate. The canonical GLB now uses the validated candidate SHA-256 `c3e252afe942f9dbc59e73ed51bd4a271ae0b55a031e2354e333b241e74d6518`; the prior 13 mm model is baseline evidence in the unchanged technical drawing. Vehicle identity, clearances and physical fit remain unverified. Existing side.webp is still an inferred generated reference; no STL or mounting geometry change.
+
+## Target vehicle research and nominal shell wall — 2026-12-24
+
+The owner identified two intended comparison targets: **Philippine Isuzu Crosswind manual, pre-2015** and **Toyota Vios automatic, pre-2015**. Exact model year/trim remains unknown. Neither has been identified as the original photographed cup-holder insert, and a common fit is not established.
+
+### Wall thickness basis
+
+The current shell thickness of 3.2 mm is a **provisional CAD design input**, not a measurement. [Protolabs ABS injection-molding guidance](https://www.protolabs.com/en-gb/services/injection-moulding/abs/) gives a recommended range of 1.143–3.556 mm. [Nutini et al., Polymers (2023), DOI 10.3390/polym15040936](https://pmc.ncbi.nlm.nih.gov/articles/PMC9961383/) studied an industrial automotive interior trim approximately 800×300 mm made from talc-filled, impact-modified PP; compact thickness was 2.0 mm, and core-back foamed examples measured 2.4, 3.0 and 3.2 mm. This is comparative industrial evidence for plausibility, not evidence that the target insert has that polymer, process, wall or strength. [Knauf Automotive](https://knaufautomotive.com/products/injection-molded-components/interior/) documents OEM center consoles/cup holders using materials such as ABS, PC/ABS and reinforced PP. Material identification and physical measurement remain pending; this is not a printer-specific or automotive structural specification. The nominal wall is distinct from the modeled vertical rail/return envelope, and local CAD sampled wall/floor values are not measured factory values.
+
+### Actual vehicle and catalog comparators
+
+| Reference | Relevant evidence | Limits |
+|---|---|---|
+| [2013 PH Crosswind Sportivo X manual cabin photo](https://www.philmotors.com/image/2013-Isuzu-Crosswind-Sportivo-X-private-6123020_3.jpg) | Narrow tunnel, shallow front pocket, rounded rectangular boot, left floor brake behind the shifter and cup-holder compartment | Photographic layout only; no measured opening or width. |
+| [2008 PH Crosswind manual detailed console](https://www.dealerlogin.co/ph/Celso-Martin/image_188_1273743_9.jpeg) | Raised molded console, front recess, rounded boot, floor lever | Different trim; no scale. |
+| [2010 PH Crosswind manual cockpit](https://www.dealerlogin.co/ph/Kotse-Network-Marikina/image_415_9382833_10.jpeg) | Molded shift surround and dash-side pull/twist handbrake | Different brake arrangement; rear cup space is not established. |
+| [Crosswind dealer specification](https://www.intecophil.com/crosswind-specs.html) | Brake-handle type and integrated cup-holder equipment vary by trim | Verify exact model year and configuration. |
+| [Crosswind/Sportivo removed console seller photo](https://down-ph.img.susercontent.com/file/ph-11134201-23020-8vwsd7sz2jnv3c) | Substantial skirt, front storage, shift boot | Seller claims genuine; authenticity/fit not verified. Different part with no dual-cup layout. |
+| [2003 PH Vios automatic NCP42 catalog](https://partsouq.com/catalogs/toyota/diagram/vin/mr053hy4204055715/c7vs1/body-s34801/console-box-bracket-d349j5/plain/) | Earlier console and bracket arrangement | Catalog illustration not dimensioned; not exact pictured insert. |
+| [2007–2013 Vios automatic console EPC](https://toyotaepc.com/toyota/vios/GR/console-box-bracket?model_dir=149320), [diagram](https://toyotaepc.com/diagrams/GR_B1/582947E.webp) | Narrow selector surround 58804-0D030-B0 | Different layout; no direct fit or thickness measurement. |
+| [2013 PH automatic Vios NCP151 console catalog](https://partsouq.com/en/catalog/toyota/diagram/GENERAL/2013/YARIS-VIOS-LIMO/NCP151L-BEPRKM/catalog/149330/category/3/diagram/5806/illustration/584828E) | Philippines left-hand drive automatic console assembly and separate brackets | Confirms generation-specific components but not compatibility or dimensions. |
+
+### Fitment gates
+
+Before designing a functional insert for either vehicle, obtain the actual variant/code and measure the stock console cross-section at several stations, maximum seat-to-seat width across full seat adjustment, boot or selector trim flange width/length and complete shift path (including reverse and automatic selector P–L range), brake clearance and reach, available underside depth at both cups and pockets, and retention/attachment positions. Verify with a non-driving mockup and physical clearances before any installation. The nominal 290 mm cup span, 105 mm tapered cutout (100 to 85 mm), 56 mm nominal cup depth, 75 mm envelope and 3.2 mm wall are not universal. A thin molded shell can be plausible as an overlay, but matching thickness alone does not establish support or fit. Current canonical geometry and GLB/STL remain unchanged by this research pass.

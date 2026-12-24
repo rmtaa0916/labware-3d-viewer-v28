@@ -344,6 +344,100 @@
         "channel_parameter_candidate": 10
       },
       "status": "provisional CAD measurements; selected 10 mm release"
+    },
+    {
+      "id": "abs-molding-window-20261224",
+      "type": "engineering-guidance",
+      "label": "Protolabs ABS injection molding recommends 1.143\u20133.556 mm wall thickness. This brackets 3.2 mm; range is manufacturing guidance, not target-part thickness nor FDM specification.",
+      "url": "https://www.protolabs.com/en-gb/services/injection-moulding/abs/",
+      "wall_range_mm": [
+        1.143,
+        3.556
+      ]
+    },
+    {
+      "id": "pp-interior-trim-experiment-20261224",
+      "type": "published-comparator-dimensions",
+      "label": "Nutini et al., Polymers 2023, industrial automotive interior trim 800\u00d7300 mm, unexpanded 2.0 mm, core-back foamed specimens 2.4, 3.0, 3.2 mm; different material, process and part; not target measurements.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9961383/",
+      "doi": "10.3390/polym15040936",
+      "alternate_url": "https://www.mdpi.com/2073-4360/15/4/936",
+      "wall_mm": [
+        2,
+        2.4,
+        3,
+        3.2
+      ]
+    },
+    {
+      "id": "knauf-interior-molding-20261224",
+      "type": "engineering-guidance",
+      "label": "OEM/Tier 1 supplier produces injection-molded center consoles and cup holders with materials including ABS, PC/ABS, reinforced PP and PA; actual target polymer/process not identified.",
+      "url": "https://knaufautomotive.com/products/injection-molded-components/interior/"
+    },
+    {
+      "id": "shell-3-2mm-provisional-20261224",
+      "type": "provisional-design-hypothesis",
+      "label": "Current 3.2mm nominal shell wall is a model design choice within comparative molded trim guidance. Not a measurement, original specification, proven FDM thickness or vertical center-return height. CAD sampled cup-wall 3.511mm and floor 3.2432mm reflect local shape, not exact part.",
+      "nominal_mm": 3.2
+    },
+    {
+      "id": "crosswind-ph-2013-mt-actual",
+      "type": "vehicle-layout-comparator",
+      "label": "2013 Philippines Crosswind Sportivo X listing photo: black narrow molded center tunnel, front pocket, rectangular boot, floor handbrake at left rear of shifter and cup-holder compartment behind. Visual comparator only.",
+      "url": "https://www.philmotors.com/Isuzu-Crosswind-Sportivo-X-75759",
+      "image": "https://www.philmotors.com/image/2013-Isuzu-Crosswind-Sportivo-X-private-6123020_3.jpg"
+    },
+    {
+      "id": "crosswind-ph-2008-mt-actual",
+      "type": "vehicle-layout-comparator",
+      "label": "2008 Philippines manual Crosswind listing: molded beige console, shallow front pocket, large rectangular rounded shift boot and floor handbrake adjacent; no dimensions.",
+      "url": "https://www.dealerlogin.co/ph/Celso-Martin/2008-Isuzu-Crosswind-for-sale-used-14841",
+      "image": "https://www.dealerlogin.co/ph/Celso-Martin/image_188_1273743_9.jpeg"
+    },
+    {
+      "id": "crosswind-ph-2010-mt-actual",
+      "type": "vehicle-layout-comparator",
+      "label": "2010 Philippines manual Crosswind listing: pull/twist dash-side brake and separate raised molded shifter surround, differing from floor lever trim. No dimensional evidence.",
+      "url": "https://www.dealerlogin.co/ph/Kotse-Network-Marikina/2010-Isuzu-Crosswind-for-sale-used-38872",
+      "image": "https://www.dealerlogin.co/ph/Kotse-Network-Marikina/image_415_9382833_10.jpeg"
+    },
+    {
+      "id": "crosswind-ph-seller-removed-console",
+      "type": "construction-analog",
+      "label": "Seller-photo Crosswind/Sportivo black front console assembly with deep skirt, shallow pocket, shift boot, branded packaging; authenticity/part fit not independently verified; not the original dual-cup insert.",
+      "url": "https://shopee.ph/Center-Console-for-Isuzu-Crosswind-Sportivo-BLACK-ONLY%21%21-Console-Box-%28Center%29-i.401595627.22424398058",
+      "image": "https://down-ph.img.susercontent.com/file/ph-11134201-23020-8vwsd7sz2jnv3c"
+    },
+    {
+      "id": "crosswind-variant-brake-cup",
+      "type": "vehicle-specification-comparator",
+      "label": "PH dealer Crosswind specification differentiates lever-type and pull/twist handbrake and console cup-holder equipment by variant. Model/trim must be verified before fitment.",
+      "url": "https://www.intecophil.com/crosswind-specs.html"
+    },
+    {
+      "id": "vios-ph-gen1-ncp42-at-epc",
+      "type": "vehicle-catalog-comparator",
+      "label": "2003 PH Vios NCP42 automatic catalog console/box diagram; distinct generation/parts. No measured dimensions or match to pictured dual cup insert.",
+      "url": "https://partsouq.com/catalogs/toyota/diagram/vin/mr053hy4204055715/c7vs1/body-s34801/console-box-bracket-d349j5/plain/"
+    },
+    {
+      "id": "vios-ph-gen2-at-epc",
+      "type": "vehicle-catalog-comparator",
+      "label": "2007\u20132013 Vios automatic PH 58804-0D030-B0 narrow shifter trim catalog/diagram, not equivalent to broad two-cup insert; no dimensional measurements.",
+      "url": "https://toyotaepc.com/toyota/vios/GR/console-box-bracket?model_dir=149320",
+      "image": "https://toyotaepc.com/diagrams/GR_B1/582947E.webp"
+    },
+    {
+      "id": "vios-ph-gen3-ncp151-at-epc",
+      "type": "vehicle-catalog-comparator",
+      "label": "2013-07 onward Philippine automatic LHD NCP151L-BEPRKM Vios console bracket and upper-rear panel catalog; arrangement differs by generation, not an exact dual-cup insert match.",
+      "url": "https://partsouq.com/en/catalog/toyota/diagram/GENERAL/2013/YARIS-VIOS-LIMO/NCP151L-BEPRKM/catalog/149330/category/3/diagram/5806/illustration/584828E"
+    },
+    {
+      "id": "vehicle-targets-fit-unverified-20261224",
+      "type": "unverified-fitment",
+      "label": "Owner target candidates: Philippine Crosswind manual pre-2015 and Toyota Vios automatic pre-2015; exact model year/variant unknown. Current 380\u00d7290\u00d775 mm envelope, tapered 105\u00d785\u2013100 mm shifter cutout, 56mm cup depth and 3.2mm wall remain provisional; actual console contours, seat gap, full gear/selector travel, brake controls, pocket clearance and attachment measurements required. No claim one part fits both."
     }
   ],
   "links": [
@@ -801,6 +895,96 @@
       "source": "sidefit-10mm-candidate-20261224",
       "target": "preview",
       "relation": "selected canonical gallery preview cache-key updated"
+    },
+    {
+      "source": "abs-molding-window-20261224",
+      "target": "shell-3-2mm-provisional-20261224",
+      "relation": "manufacturing range brackets candidate"
+    },
+    {
+      "source": "pp-interior-trim-experiment-20261224",
+      "target": "shell-3-2mm-provisional-20261224",
+      "relation": "comparative automotive thickness evidence only"
+    },
+    {
+      "source": "knauf-interior-molding-20261224",
+      "target": "shell-3-2mm-provisional-20261224",
+      "relation": "process and polymer context only"
+    },
+    {
+      "source": "shell-3-2mm-provisional-20261224",
+      "target": "params",
+      "relation": "explains current provisional wall without changing it"
+    },
+    {
+      "source": "shell-3-2mm-provisional-20261224",
+      "target": "physical",
+      "relation": "material and thickness need physical verification"
+    },
+    {
+      "source": "crosswind-ph-2013-mt-actual",
+      "target": "vehicle-targets-fit-unverified-20261224",
+      "relation": "observed layout and floor brake clearance"
+    },
+    {
+      "source": "crosswind-ph-2008-mt-actual",
+      "target": "vehicle-targets-fit-unverified-20261224",
+      "relation": "observed boot and handle placement"
+    },
+    {
+      "source": "crosswind-ph-2010-mt-actual",
+      "target": "vehicle-targets-fit-unverified-20261224",
+      "relation": "observed variant with dash-side brake"
+    },
+    {
+      "source": "crosswind-ph-seller-removed-console",
+      "target": "shell",
+      "relation": "removed console side and skirt comparator only"
+    },
+    {
+      "source": "crosswind-ph-seller-removed-console",
+      "target": "vehicle-targets-fit-unverified-20261224",
+      "relation": "seller image different assembly"
+    },
+    {
+      "source": "crosswind-variant-brake-cup",
+      "target": "vehicle-targets-fit-unverified-20261224",
+      "relation": "variant-specific brake and console equipment"
+    },
+    {
+      "source": "vios-ph-gen1-ncp42-at-epc",
+      "target": "vehicle-targets-fit-unverified-20261224",
+      "relation": "generation-specific console layout"
+    },
+    {
+      "source": "vios-ph-gen2-at-epc",
+      "target": "vehicle-targets-fit-unverified-20261224",
+      "relation": "narrow selector trim comparator"
+    },
+    {
+      "source": "vios-ph-gen3-ncp151-at-epc",
+      "target": "vehicle-targets-fit-unverified-20261224",
+      "relation": "generation-specific console and mount layout"
+    },
+    {
+      "source": "vehicle-targets-fit-unverified-20261224",
+      "target": "physical",
+      "relation": "requires measured fitment"
+    },
+    {
+      "source": "vehicle-targets-fit-unverified-20261224",
+      "target": "through",
+      "relation": "measure complete gear/selector travel and boot flange before fitting"
+    },
+    {
+      "source": "vehicle-targets-fit-unverified-20261224",
+      "target": "side-fit-hypothesis-20261224",
+      "relation": "no direct dimensional transfer"
+    },
+    {
+      "source": "vehicle-targets-fit-unverified-20261224",
+      "target": "recesses",
+      "relation": "verify cup and pocket interference with seats and brake"
     }
   ]
 }
