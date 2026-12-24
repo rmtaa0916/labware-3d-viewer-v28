@@ -7,7 +7,7 @@
   "vertices": 27786,
   "triangles": 55572,
   "badEdges": 0,
-  "volumeMm3": 388159.5088145939,
+  "volumeMm3": 388258.5517477886,
   "heightScale": 1.0135135135135136,
   "features": [
     {
@@ -126,6 +126,12 @@
         10
       ]
     ],
-    "moldedShoulder": "curved, inference from actual molded-part analogs"
+    "moldedShoulder": "curved, inference from actual molded-part analogs",
+    "channelDepth": 13,
+    "channelSideStart": 13,
+    "channelSideEnd": 32,
+    "channelLongitudinalStart": -100,
+    "channelLongitudinalEnd": 120,
+    "cutoutRimLift": 1.5
   }
 }

@@ -143,6 +143,17 @@
       "type": "validation",
       "label": "Actual section and preserved silhouette comparison; sampled wall and floor thickness",
       "path": "../car-center-console-v2/validation-profile.json"
+    },
+    {
+      "id": "central-channel-actual-photo",
+      "type": "feature",
+      "label": "Actual source image shows depressed central channel, curved inner sidewalls, and rounded lip around through-opening; depth not measured"
+    },
+    {
+      "id": "channel-section-check",
+      "type": "validation",
+      "label": "13 mm provisional smooth channel depression, actual exported mesh sections and validation",
+      "path": "channel-side-section.png"
     }
   ],
   "links": [
@@ -335,6 +346,16 @@
       "source": "molded-v2",
       "target": "molded-v2-profile-validation",
       "relation": "validated geometry"
+    },
+    {
+      "source": "central-channel-actual-photo",
+      "target": "channel-section-check",
+      "relation": "motivates geometry; depth remains provisional"
+    },
+    {
+      "source": "molded-v2",
+      "target": "channel-section-check",
+      "relation": "refines existing model in place"
     }
   ]
 }

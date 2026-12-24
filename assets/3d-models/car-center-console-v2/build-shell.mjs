@@ -98,7 +98,15 @@ function depthProfile(y){let q=y/sy;let nodes=[[-190,50],[-160,53],[-118,p.cupDe
  return nodes.at(-1)[1]*H/75
 }
 function distContour(x,y){let min=Infinity;for(let i=0;i<outer.length;i++){let a=outer[i],b=outer[(i+1)%outer.length],dx=b[0]-a[0],dy=b[1]-a[1],u=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy)));min=Math.min(min,Math.hypot(x-a[0]-u*dx,y-a[1]-u*dy))}return min}
-function rawHeight(x,y){let d=distContour(x,y),rail=(y>-65*sy?5.5:1.3)*Math.exp(-Math.pow((d-10)/7,2));return depthProfile(y)+rail}
+// Central channel: a continuous molded concavity inside the original raised rails.
+// Smooth inward ramp preserves the outside outline; longitudinal taper isolates the cup/pocket floors.
+const sstep=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
+function rawHeight(x,y){
+ const d=distContour(x,y),q=y/sy,rail=(y>-65*sy?5.5:1.3)*Math.exp(-Math.pow((d-10)/7,2));
+ const side=sstep((d-p.channelSideStart*sx)/((p.channelSideEnd-p.channelSideStart)*sx));
+ const long=sstep((q-p.channelLongitudinalStart)/35)*sstep((p.channelLongitudinalEnd-q)/32);
+ return depthProfile(y)+rail-(p.channelDepth*H/75)*side*long;
+}
 // Enhance reference-derived edge roll and keep precisely the requested overall height.
 let raw=XY.map(([x,y])=>rawHeight(x,y)),shift=H-raw.reduce((a,b)=>Math.max(a,b),-Infinity);
 const ht=(x,y)=>rawHeight(x,y)+shift;
@@ -148,8 +156,8 @@ for(let k=0;k<features.length;k++){
  let last=A;
  const mouthZ=(x,y)=>a.kind==='cup'?lip:ht(x,y)-.5;
  if(a.kind==='through'){
-  const shoulder=ring(resample(profile(a,2.2)),(x,y)=>Math.min(H,ht(x,y)+.6));bridge(last,shoulder);last=shoulder;
-  const lipRing=ring(resample(profile(a,.8)),(x,y)=>Math.min(H,ht(x,y)+.35));bridge(last,lipRing);last=lipRing;
+  const shoulder=ring(resample(profile(a,2.2)),(x,y)=>Math.min(H,ht(x,y)+p.cutoutRimLift*.70));bridge(last,shoulder);last=shoulder;
+  const lipRing=ring(resample(profile(a,.8)),(x,y)=>Math.min(H,ht(x,y)+p.cutoutRimLift));bridge(last,lipRing);last=lipRing;
  }else{
   const sm=u=>u*u*(3-2*u);
   for(const u of [.18,.36,.56,.74,.88]){

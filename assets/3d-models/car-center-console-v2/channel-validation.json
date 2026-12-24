@@ -1,0 +1,36 @@
+{
+  "stationY_mm": 65.1,
+  "samples": [
+    {
+      "x": 0,
+      "before": 48.477,
+      "after": 35.301
+    },
+    {
+      "x": 15,
+      "before": 48.485,
+      "after": 35.309
+    },
+    {
+      "x": 35,
+      "before": 48.485,
+      "after": 35.309
+    },
+    {
+      "x": 50,
+      "before": 48.485,
+      "after": 35.309
+    },
+    {
+      "x": 65,
+      "before": 48.519,
+      "after": 38.256
+    },
+    {
+      "x": 80,
+      "before": 53.466,
+      "after": 53.458
+    }
+  ],
+  "provisional": true
+}

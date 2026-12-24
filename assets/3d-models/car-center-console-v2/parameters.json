@@ -64,5 +64,11 @@
       10
     ]
   ],
-  "moldedShoulder": "curved, inference from actual molded-part analogs"
+  "moldedShoulder": "curved, inference from actual molded-part analogs",
+  "channelDepth": 13,
+  "channelSideStart": 13,
+  "channelSideEnd": 32,
+  "channelLongitudinalStart": -100,
+  "channelLongitudinalEnd": 120,
+  "cutoutRimLift": 1.5
 }

@@ -1,4 +1,4 @@
-# Car center-console insert | Molded V2 visual revision
+# Car center-console insert
 
 A continuous matte charcoal-black shell based on the original photograph and the four generated reference views under [car-center-console references](../../3d-references/car-center-console/README.md). The **side and underside references are inferred**, not physical measurements. Vehicle make, year, model, part number and mounting hardware remain unknown.
 
@@ -28,8 +28,12 @@ The repository's main branch did not contain a Graphify output directory or a Gr
 
 ## V2 molded-side revision
 
-This separate revision keeps the original V1 model available. Actual Hyundai Sonata and Toyota Tacoma trim side photographs, GM genuine cup-holder underside photos, Daniel Carpenter cup-depth specifications, and molding design guides are non-exact construction analogs in the reference graph. The original side and underside references remain generated/inferred.
+The current gallery presents one console model. Earlier geometry is retained in Git history. Actual Hyundai Sonata and Toyota Tacoma trim side photographs, GM genuine cup-holder underside photos, Daniel Carpenter cup-depth specifications, and molding design guides are non-exact construction analogs in the reference graph. The original side and underside references remain generated/inferred.
 
 V2 adds a variable, localized thin-walled molded return along the clear waist, leaving the original roll around the cup lobes. The rounded underside and cup shoulder transitions use matched interpolated profiles; nominal mouth dimensions, depth inputs, overall height and planar silhouette are preserved. The visually deeper return is not a solid-thickness increase; no mounting ribs, tabs or hardware are inferred. The new perimeter profile is editable in parameters.json.
 
 Measured from the source mesh, center-waist vertical envelope is 15.4 mm vs V1 8.7 mm, with no measurable planar outline drift (within 0.0001 mm). The exact source and GLB checks pass; 1,378 mirrored vertical ray samples agree. Minimum sampled cup wall 3.3644 mm and floor 3.2432 mm; not a universal minimum thickness or physical fitment claim. Sculta strict validation rejects intersecting faces; the earlier aggressive-return candidates were not published. See validation-profile.json and the original baseline.
+
+## Recessed center channel
+
+The actual original photo shows a molded recessed channel surrounding the open center, not a flat deck. The current same asset now uses an editable 13 mm provisional central depression, 13–32 mm smooth inward transition, longitudinal blend and 1.5 mm nominal rounded cutout bead. No new physical measurements or mounting geometry are inferred. The attached channel-side-section.png is a diagram of actual before/after mesh cross-sections, not a photograph. See channel-validation.json.
