@@ -170,6 +170,34 @@
       "type": "validation",
       "label": "Native four-view matched camera comparison and actual oblique detail; exact source export and mobile renderer",
       "path": "before-after.png"
+    },
+    {
+      "id": "analog-chevrolet-spark-console",
+      "type": "construction-analog",
+      "label": "2013\u201315 Chevrolet Spark front floor-console trim: removed panel shows the transition between the cup wells and shifter opening.",
+      "url": "https://www.ggpart.com/products/chevy-spark-2013-2015-used-center-front-floor-console-shifter-trim-cup-holders",
+      "image": "https://www.ggpart.com/cdn/shop/products/203495927274-3_grande.jpg?v=1642136457"
+    },
+    {
+      "id": "analog-daihatsu-mira-console",
+      "type": "construction-analog",
+      "label": "Daihatsu Mira L275S/L275V console installed in a Daihatsu Esse: rounded cup rims and rising side profile toward the dashboard.",
+      "url": "https://minkara.carview.co.jp/userid/3187892/car/3294620/11921758/parts.aspx",
+      "image": "https://cdn.snsimg.carview.co.jp/minkara/user-3187892/45/c8a8df53b549628643c485fb05b0d9.jpg"
+    },
+    {
+      "id": "analog-silverado-manual-bezel",
+      "type": "construction-analog",
+      "label": "2003\u201306 Silverado custom 3D-printed ABS bezel: deep cup wells alongside a rectangular manual-shifter boot opening.",
+      "url": "https://www.etsy.com/listing/1881621559/03-06-silverado-manual-swap-console",
+      "image": "https://i.etsystatic.com/57961733/r/il/7c14c1/6729999041/il_fullxfull.6729999041_ds05.jpg"
+    },
+    {
+      "id": "analog-lada-niva-lite-tunnel",
+      "type": "construction-analog",
+      "label": "Lada Niva LITE molded floor tunnel: widely spaced cup wells and a small central recess illustrate the wide end layout.",
+      "url": "https://tuning63.ru/product/tonnel-pola-lada-4x4-lite/",
+      "image": "https://tuning63.ru/wa-data/public/shop/products/86/48/4886/images/12517/12517.970.png"
     }
   ],
   "links": [
@@ -387,6 +415,46 @@
       "source": "polish-rim-inspection",
       "target": "polish-view-inspection",
       "relation": "validate geometry and image together"
+    },
+    {
+      "source": "analog-chevrolet-spark-console",
+      "target": "shell",
+      "relation": "visual comparison of molded transitions"
+    },
+    {
+      "source": "analog-chevrolet-spark-console",
+      "target": "through",
+      "relation": "visual comparison of shifter opening surround"
+    },
+    {
+      "source": "analog-daihatsu-mira-console",
+      "target": "shell",
+      "relation": "installed side-profile reference"
+    },
+    {
+      "source": "analog-daihatsu-mira-console",
+      "target": "polish-rim-inspection",
+      "relation": "rounded cup-rim reference"
+    },
+    {
+      "source": "analog-silverado-manual-bezel",
+      "target": "recesses",
+      "relation": "3D-printed cup-well construction example"
+    },
+    {
+      "source": "analog-silverado-manual-bezel",
+      "target": "through",
+      "relation": "rectangular shifter-boot opening example"
+    },
+    {
+      "source": "analog-lada-niva-lite-tunnel",
+      "target": "silhouette",
+      "relation": "wide cup-holder end shape comparison"
+    },
+    {
+      "source": "analog-lada-niva-lite-tunnel",
+      "target": "recesses",
+      "relation": "separated cup wells and central recess layout"
     }
   ]
 }
