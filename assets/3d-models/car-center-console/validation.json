@@ -42,30 +42,30 @@
     ],
     "large pocket": [
       [
-        21.5191,
-        24.7623
+        21.2029,
+        24.4461
       ],
       [
-        21.5191,
-        24.7623
+        21.2029,
+        24.4461
       ],
       [
-        21.5191,
-        24.7623
+        21.2029,
+        24.4461
       ]
     ],
     "small pocket": [
       [
-        17.0075,
-        20.2508
+        16.6913,
+        19.9345
       ],
       [
-        17.0075,
-        20.2508
+        16.6913,
+        19.9345
       ],
       [
-        17.0075,
-        20.2508
+        16.6913,
+        19.9345
       ]
     ]
   },
@@ -98,7 +98,8 @@
     "openingFillet": 3,
     "cornerRadius": 5,
     "curveSegments": 12,
-    "subdivide": 1,
-    "status": "provisional visual-model dimensions; no mounting features; not fitment verified"
+    "subdivide": 0,
+    "status": "provisional visual-model dimensions; no mounting features; not fitment verified",
+    "deckGridSpacing": 4
   }
 }

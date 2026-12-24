@@ -4,10 +4,10 @@
     380,
     75
   ],
-  "vertices": 34012,
-  "triangles": 68024,
+  "vertices": 15522,
+  "triangles": 31044,
   "badEdges": 0,
-  "volumeMm3": 396345.9395662438,
+  "volumeMm3": 396739.4344103732,
   "heightScale": 1.0135135135135136,
   "features": [
     {
@@ -36,8 +36,8 @@
         115,
         65
       ],
-      "bottom": 25.432164821652393,
-      "outerBottom": 22.232164821652393,
+      "bottom": 25.120152424800935,
+      "outerBottom": 21.920152424800936,
       "depth": 42
     },
     {
@@ -46,8 +46,8 @@
         85,
         60
       ],
-      "bottom": 20.980751488138345,
-      "outerBottom": 17.780751488138346,
+      "bottom": 20.668739091286888,
+      "outerBottom": 17.46873909128689,
       "depth": 33
     },
     {
@@ -85,7 +85,8 @@
     "openingFillet": 3,
     "cornerRadius": 5,
     "curveSegments": 12,
-    "subdivide": 1,
-    "status": "provisional visual-model dimensions; no mounting features; not fitment verified"
+    "subdivide": 0,
+    "status": "provisional visual-model dimensions; no mounting features; not fitment verified",
+    "deckGridSpacing": 4
   }
 }

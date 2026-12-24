@@ -1,5 +1,7 @@
 import fs from 'node:fs';
 import * as T from 'three';
+import {createRequire} from 'node:module';
+const cdt=createRequire(new URL('./triangulation-deps/package.json',import.meta.url))('cdt2d');
 const p=JSON.parse(fs.readFileSync(new URL('./parameters.json',import.meta.url)));
 const {length:L,width:W,height:H,shellThickness:t,openingFillet:f,edgeFillet:e}=p;
 if(!(t>0&&p.cupDepth>t&&p.cupDepth+t<H&&p.largePocketDepth+t<H&&p.smallPocketDepth+t<H))throw Error('Invalid depths/thickness');
@@ -62,7 +64,14 @@ const centerHoles=[2,3,4].map(i=>full[i+1]).sort((a,b)=>centroid(b)[1]-centroid(
 // not an overlapping hole. The right cup is the only closed hole in the half deck.
 const rightContour=[...rightOuter,...centerHoles.flatMap(q=>rightPath(q,true))];
 const rightCup=full[2];
-let local=[...rightContour,...rightCup],rightFaces=T.ShapeUtils.triangulateShape(rightContour.map(q=>new T.Vector2(...q)),[rightCup.map(q=>new T.Vector2(...q))]);
+let local=[...rightContour,...rightCup],constraints=[];
+for(let [offset,q] of [[0,rightContour],[rightContour.length,rightCup]])for(let i=0;i<q.length;i++)constraints.push([offset+i,offset+(i+1)%q.length]);
+function insidePoint(x,y,q){let c=false;for(let i=0,j=q.length-1;i<q.length;j=i++){let a=q[i],b=q[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function boundaryDistance(x,y){let m=Infinity;for(let [a,b] of constraints){let q=local[a],r=local[b],dx=r[0]-q[0],dy=r[1]-q[1],t=Math.max(0,Math.min(1,((x-q[0])*dx+(y-q[1])*dy)/(dx*dx+dy*dy)));m=Math.min(m,Math.hypot(x-q[0]-dx*t,y-q[1]-dy*t))}return m}
+const spacing=p.deckGridSpacing||4;
+for(let y=-L/2+spacing/2;y<L/2;y+=spacing)for(let x=spacing/2;x<W/2;x+=spacing){if(insidePoint(x,y,rightContour)&&!insidePoint(x,y,rightCup)&&boundaryDistance(x,y)>.7)local.push([x,y])}
+const rightFaces=cdt(local,constraints,{interior:true,exterior:false,delaunay:true});
+
 let tf=[];for(let f of rightFaces){let q=f.map(i=>local[i]);if(cross(...q)<0)q.reverse();let a=q.map(id),b=q.map(q=>id([-q[0],q[1]]));tf.push(a,[b[0],b[2],b[1]])}
 let loops=full.map(q=>q.map(id));
 for(let j=0;j<p.subdivide;j++){
@@ -72,7 +81,7 @@ for(let j=0;j<p.subdivide;j++){
 }
 // Refine only the deck interior; leave the watertight matching opening/edge
 // loops unchanged. Symmetric triangle fans eliminate broad diagonal facets.
-for(let pass=0;pass<1;pass++){
+for(let pass=0;pass<0;pass++){
  const boundary=new Set();const ek=(a,b)=>a<b?a+':'+b:b+':'+a;
  for(let q of loops)for(let i=0;i<q.length;i++)boundary.add(ek(q[i],q[(i+1)%q.length]));
  const mids=new Map(),refined=[];
