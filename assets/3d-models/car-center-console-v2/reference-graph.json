@@ -158,7 +158,7 @@
     {
       "id": "polish-material-optics",
       "type": "workflow",
-      "label": "Sculta opaque polymer material: charcoal nonmetal, roughness .76; physically shaded recesses, subtle mipmapped procedural grain in mobile viewer"
+      "label": "Charcoal nonmetal roughness .79, calibrated brightness, 50% soft static key shadow, subtle mipmapped procedural grain; rejects overly dark candidate after actual render comparison"
     },
     {
       "id": "polish-rim-inspection",

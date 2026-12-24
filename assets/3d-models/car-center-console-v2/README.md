@@ -41,3 +41,5 @@ The actual original photo shows a molded recessed channel surrounding the open c
 ## Realism polish
 
 The same console now uses convex shoulder crowns, 7.5 mm pocket corner radii (provisional), and 6 mm small-pocket lip with 1.7 mm crest. Cup openings, cutout and four closed recesses remain. The portable Sculta GLB has dark charcoal matte nonmetallic PBR material; the interactive viewer additionally applies faint procedural micropattern via mipmapped triplanar grain and a single static hardware shadow map to recover true cavity shading without multiplying geometry. Grain is a visual material estimate, not measured mold texture; the GLB has the calibrated base material but not the viewer-only procedural texture. The visual comparison uses the same camera presets; generated side and underside remain inferred.
+
+Initial unbalanced dark candidate was rejected in actual viewer: near-black underside and hard shadows lost surface detail. Restored visual brightness using charcoal base material (0.145,0.148,0.151), roughness .79, lighter hemisphere/fill and only half-strength softened key shadow.
