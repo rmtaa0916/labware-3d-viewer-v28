@@ -129,8 +129,8 @@ let outerFull=resample(outer);
  function depth(y){for(let k=1;k<nodes.length;k++){let a=nodes[k-1],b=nodes[k];if(y<=b[0])return lerp(a[1],b[1],smooth((y-a[0])/(b[0]-a[0])))*H/75}return nodes.at(-1)[1]*H/75}
  const paths=[];
  for(let i=0;i<A.length;i++){
-  const P=V[A[i]],Q=V[B[i]],M=V[E[i]],yy=M[1]/sy,alpha=smooth((yy+45)/38)*smooth((110-yy)/38);
-  if(alpha<.15){paths.push([[0,A[i]],[.25,E[i]],[1,B[i]]]);continue}
+  const P=V[A[i]],Q=V[B[i]],M=V[E[i]],yy=M[1]/sy,rawAlpha=smooth((yy+55)/42)*smooth((115-yy)/42),alpha=smooth((rawAlpha-.10)/.90);
+  if(alpha<.015){paths.push([[0,A[i]],[.25,E[i]],[1,B[i]]]);continue}
   // Radial inward correspondence tracks exactly with the baseline deck boundary.
   let dx=Q[0]-M[0],dy=Q[1]-M[1],len=Math.hypot(dx,dy);dx/=len;dy/=len;
   const low=Math.max(t+.5,ht(M[0],M[1])-depth(yy)),topInner=Q[2]-.8;

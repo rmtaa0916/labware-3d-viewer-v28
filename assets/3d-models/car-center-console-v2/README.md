@@ -36,7 +36,7 @@ Measured from the source mesh, center-waist vertical envelope is 15.4 mm vs V1 8
 
 ## Recessed center channel
 
-The actual original photo shows a molded recessed channel surrounding the open center, not a flat deck. The current same asset now uses an editable 13 mm provisional central depression, 13–32 mm smooth inward transition, longitudinal blend and 1.5 mm nominal rounded cutout bead. No new physical measurements or mounting geometry are inferred. The attached channel-side-section.png is a diagram of actual before/after mesh cross-sections, not a photograph. See channel-validation.json.
+The actual original photo shows a molded recessed channel surrounding the open center, not a flat deck. The previous same-asset release used an editable 13 mm provisional central depression, 13–32 mm smooth inward transition, longitudinal blend and 1.5 mm nominal rounded cutout bead. No new physical measurements or mounting geometry are inferred. The attached channel-side-section.png is a diagram of actual before/after mesh cross-sections, not a photograph. See channel-validation.json.
 
 ## Realism polish
 
@@ -51,3 +51,7 @@ A separate smooth crest follows the two rails in the actual owner photograph rat
 The candidate with 4 mm deck spacing and narrow/tall rail crest showed jagged specular streaks in matched-view review and was rejected. A finer 2.7 mm deck, wider/lower crest, restrained pocket lip and explicit planar inner floor cap ring preserve smooth-looking molded surfaces without changing nominal openings or adding geometry to the through aperture.
 
 Final strict export: 41,032 welded vertices, 82,064 triangles, 1 connected watertight shell, 0 bad edges, 1,379 mirrored vertical rays agree. Minimum sampled cup wall 3.511 mm; floor 3.2432 mm. Matched-camera [before/after comparison](six-detail-before-after.jpg) renders exact GLBs using Blender. The earlier comparison images and channel-section diagram document prior iterations. All physical dimensions remain provisional.
+
+## Selected 10 mm side-profile release
+
+The owner selected the validated 10 mm channel hypothesis after reviewing matched side/three-quarter renders and model-derived sections. The [side-fit technical vector](../../3d-references/car-center-console/sidefit-technical-sections.svg) compares previous 13 mm and selected 10 mm states; its labels reflect the pre-release review. The 9–11 mm center molded return uses a gradual taper, not extra solid thickness. At y=+60.1 mm, CAD crest-to-center depth changes 20.4→17.4 mm; at y=0 the full vertical section envelope changes 23.58→20.54 mm. No footprint, openings, cup/pocket depths or mounting changes. Exact 290×380×75 mm, 41,056 welded vertices, 82,112 triangles, one watertight shell, 0 bad edges, 1,379 mirrored samples agree, open cutout and four recess bottoms present. Sampled wall/floor 3.511/3.2432 mm. Candidate GLB SHA-256 c3e252afe942f9dbc59e73ed51bd4a271ae0b55a031e2354e333b241e74d6518. Physical fit remains unverified; existing inferred side photograph and STL unchanged.

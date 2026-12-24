@@ -4,10 +4,10 @@
     380,
     75
   ],
-  "vertices": 41032,
-  "triangles": 82064,
+  "vertices": 41056,
+  "triangles": 82112,
   "badEdges": 0,
-  "volumeMm3": 386702.39661755005,
+  "volumeMm3": 387569.124945479,
   "heightScale": 1.0135135135135136,
   "features": [
     {
@@ -103,31 +103,31 @@
       ],
       [
         -72,
-        11
+        9.5
       ],
       [
         0,
-        10.5
+        9
       ],
       [
         65,
-        13
+        11
       ],
       [
         110,
-        12
+        10
       ],
       [
         160,
-        12
+        10
       ],
       [
         190,
-        10
+        9
       ]
     ],
     "moldedShoulder": "curved, inference from actual molded-part analogs",
-    "channelDepth": 13,
+    "channelDepth": 10,
     "channelSideStart": 14.5,
     "channelSideEnd": 30,
     "channelLongitudinalStart": -100,
