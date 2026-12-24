@@ -42,34 +42,34 @@
     ],
     "large pocket": [
       [
-        21.2029,
-        24.4461
+        19.3687,
+        22.6119
       ],
       [
-        21.2029,
-        24.4461
+        19.3687,
+        22.6119
       ],
       [
-        21.2029,
-        24.4461
+        19.3687,
+        22.6119
       ]
     ],
     "small pocket": [
       [
-        16.6913,
-        19.9345
+        14.8571,
+        18.1004
       ],
       [
-        16.6913,
-        19.9345
+        14.8571,
+        18.1004
       ],
       [
-        16.6913,
-        19.9345
+        14.8571,
+        18.1004
       ]
     ]
   },
-  "mirror_samples": 1378,
+  "mirror_samples": 1379,
   "mirror_ray_count_mismatches": 0,
   "mirror_vertical_p95_mm": 0,
   "mirror_vertical_max_mm": 0,
@@ -100,7 +100,7 @@
     "curveSegments": 12,
     "subdivide": 0,
     "status": "provisional visual-model dimensions; no mounting features; not fitment verified",
-    "deckGridSpacing": 4,
+    "deckGridSpacing": 2.7,
     "perimeterReturnProfile": [
       [
         -190,
@@ -141,15 +141,25 @@
     ],
     "moldedShoulder": "curved, inference from actual molded-part analogs",
     "channelDepth": 13,
-    "channelSideStart": 13,
-    "channelSideEnd": 32,
+    "channelSideStart": 14.5,
+    "channelSideEnd": 30,
     "channelLongitudinalStart": -100,
-    "channelLongitudinalEnd": 120,
-    "cutoutRimLift": 1.5,
-    "pocketCornerRadius": 7.5,
-    "cupRimCrown": 0.65,
-    "pocketRimCrown": 0.55,
-    "smallPocketRimWidth": 6,
-    "smallPocketRimCrown": 1.7
+    "channelLongitudinalEnd": 140,
+    "cutoutRimLift": 1.65,
+    "pocketCornerRadius": 8,
+    "cupRimCrown": 1.15,
+    "pocketRimCrown": 0.2,
+    "smallPocketRimWidth": 7,
+    "smallPocketRimCrown": 1.95,
+    "railCrown": 1.9,
+    "railCrownOffset": 12,
+    "railCrownSigma": 6.5,
+    "railLongitudinalStart": -93,
+    "railLongitudinalEnd": 182,
+    "cupFloorScale": 0.8,
+    "pocketFloorScale": 0.86,
+    "cupFloorBlend": 0.068,
+    "pocketFloorBlend": 0.045,
+    "cutoutCornerRadius": 7
   }
 }

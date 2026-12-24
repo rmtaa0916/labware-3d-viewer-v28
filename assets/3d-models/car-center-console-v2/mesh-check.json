@@ -4,10 +4,10 @@
     380,
     75
   ],
-  "vertices": 30666,
-  "triangles": 61332,
+  "vertices": 41032,
+  "triangles": 82064,
   "badEdges": 0,
-  "volumeMm3": 389584.7375072667,
+  "volumeMm3": 386702.39661755005,
   "heightScale": 1.0135135135135136,
   "features": [
     {
@@ -36,8 +36,8 @@
         115,
         65
       ],
-      "bottom": 25.120152424800935,
-      "outerBottom": 21.920152424800936,
+      "bottom": 23.31044914664453,
+      "outerBottom": 20.11044914664453,
       "depth": 42
     },
     {
@@ -46,8 +46,8 @@
         85,
         60
       ],
-      "bottom": 20.668739091286888,
-      "outerBottom": 17.46873909128689,
+      "bottom": 18.859035813085193,
+      "outerBottom": 15.659035813085193,
       "depth": 33
     },
     {
@@ -87,7 +87,7 @@
     "curveSegments": 12,
     "subdivide": 0,
     "status": "provisional visual-model dimensions; no mounting features; not fitment verified",
-    "deckGridSpacing": 4,
+    "deckGridSpacing": 2.7,
     "perimeterReturnProfile": [
       [
         -190,
@@ -128,15 +128,25 @@
     ],
     "moldedShoulder": "curved, inference from actual molded-part analogs",
     "channelDepth": 13,
-    "channelSideStart": 13,
-    "channelSideEnd": 32,
+    "channelSideStart": 14.5,
+    "channelSideEnd": 30,
     "channelLongitudinalStart": -100,
-    "channelLongitudinalEnd": 120,
-    "cutoutRimLift": 1.5,
-    "pocketCornerRadius": 7.5,
-    "cupRimCrown": 0.65,
-    "pocketRimCrown": 0.55,
-    "smallPocketRimWidth": 6,
-    "smallPocketRimCrown": 1.7
+    "channelLongitudinalEnd": 140,
+    "cutoutRimLift": 1.65,
+    "pocketCornerRadius": 8,
+    "cupRimCrown": 1.15,
+    "pocketRimCrown": 0.2,
+    "smallPocketRimWidth": 7,
+    "smallPocketRimCrown": 1.95,
+    "railCrown": 1.9,
+    "railCrownOffset": 12,
+    "railCrownSigma": 6.5,
+    "railLongitudinalStart": -93,
+    "railLongitudinalEnd": 182,
+    "cupFloorScale": 0.8,
+    "pocketFloorScale": 0.86,
+    "cupFloorBlend": 0.068,
+    "pocketFloorBlend": 0.045,
+    "cutoutCornerRadius": 7
   }
 }

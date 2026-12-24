@@ -6,8 +6,8 @@
   ],
   "components": 1,
   "bad_edges": 0,
-  "triangles": 61332,
-  "vertices_welded": 30666,
+  "triangles": 82064,
+  "vertices_welded": 41032,
   "ray_hits_mm": {
     "cutout": [],
     "leftCup": [
@@ -19,12 +19,12 @@
       3.2432
     ],
     "largePocket": [
-      21.2029,
-      24.4461
+      19.3687,
+      22.6119
     ],
     "smallPocket": [
-      16.6913,
-      19.9345
+      14.8571,
+      18.1004
     ]
   }
 }

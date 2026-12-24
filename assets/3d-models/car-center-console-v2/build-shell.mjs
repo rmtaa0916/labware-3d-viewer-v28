@@ -44,7 +44,7 @@ const features=[
  {name:'small pocket',cx:0,cy:p.smallPocketCenterY*sy,w:p.smallPocketWidth,l:p.smallPocketLength,depth:p.smallPocketDepth,kind:'rect'},
  {name:'center cutout',cx:0,cy:p.cutoutCenterY*sy,w:p.cutoutCupWidth,l:p.cutoutLength,topW:p.cutoutPocketWidth,kind:'through'}
 ];
-function profile(a,expand=0,shrink=1){let w=a.w*shrink+2*expand,l=a.l*shrink+2*expand,tw=(a.topW||a.w)*shrink+2*expand;return a.kind==='cup'?circle(a.cx,a.cy,w):roundRect(a.cx,a.cy,w,l,Math.min((a.kind==="rect"?p.pocketCornerRadius:p.cornerRadius)*shrink+Math.max(0,expand),w/5,l/5),tw,p.curveSegments)}
+function profile(a,expand=0,shrink=1){let w=a.w*shrink+2*expand,l=a.l*shrink+2*expand,tw=(a.topW||a.w)*shrink+2*expand;return a.kind==='cup'?circle(a.cx,a.cy,w):roundRect(a.cx,a.cy,w,l,Math.min((a.kind==="rect"?p.pocketCornerRadius:(a.kind==="through"?p.cutoutCornerRadius:p.cornerRadius))*shrink+Math.max(0,expand),w/5,l/5),tw,p.curveSegments)}
 const rimWidth=a=>a.name==="small pocket"?p.smallPocketRimWidth:f+1;
 const baseLoops=[inset,...features.map(a=>profile(a,rimWidth(a)))];
 // Triangulate both skins as one continuous perforated deck. Refine the constrained
@@ -106,7 +106,11 @@ function rawHeight(x,y){
  const d=distContour(x,y),q=y/sy,rail=(y>-65*sy?5.5:1.3)*Math.exp(-Math.pow((d-10)/7,2));
  const side=sstep((d-p.channelSideStart*sx)/((p.channelSideEnd-p.channelSideStart)*sx));
  const long=sstep((q-p.channelLongitudinalStart)/35)*sstep((p.channelLongitudinalEnd-q)/32);
- return depthProfile(y)+rail-(p.channelDepth*H/75)*side*long;
+ // A continuous, separately controlled rail crest aligns with the two observed
+ // molded rails in the owner's photograph; the crest fades into cup lobes.
+ const railLong=sstep((q-p.railLongitudinalStart)/38)*sstep((p.railLongitudinalEnd-q)/30);
+ const crest=p.railCrown*Math.exp(-Math.pow((d-p.railCrownOffset)/p.railCrownSigma,2))*railLong;
+ return depthProfile(y)+rail+crest-(p.channelDepth*H/75)*side*long;
 }
 // Enhance reference-derived edge roll and keep precisely the requested overall height.
 let raw=XY.map(([x,y])=>rawHeight(x,y)),shift=H-raw.reduce((a,b)=>Math.max(a,b),-Infinity);
@@ -149,7 +153,15 @@ let outerFull=resample(outer);
   }
  }
 }
-function floorCap(ids,positive){let q=ids.map(i=>new T.Vector2(V[i][0],V[i][1]));for(let a of T.ShapeUtils.triangulateShape(q,[])){let ids3=a.map(i=>ids[i]);if((cross(...ids3.map(i=>V[i]))>0)!==positive)ids3.reverse();tri(...ids3)}}
+function floorCap(ids,positive){
+ // An inset planar ring confines the smooth wall-floor normal transition to
+ // the actual fillet zone, preventing giant diagonal shading across flat floors.
+ const c=[0,1].map(j=>ids.reduce((sum,i)=>sum+V[i][j]/ids.length,0));
+ const cap=ids.map(i=>v(lerp(c[0],V[i][0],.91),lerp(c[1],V[i][1],.91),V[i][2]));
+ bridge(ids,cap,!positive);
+ let q=cap.map(i=>new T.Vector2(V[i][0],V[i][1]));
+ for(let a of T.ShapeUtils.triangulateShape(q,[])){let ids3=a.map(i=>cap[i]);if((cross(...ids3.map(i=>V[i]))>0)!==positive)ids3.reverse();tri(...ids3)}
+}
 const metrics=[];
 for(let k=0;k<features.length;k++){
  const a=features[k],loop=loops[k+1],A=loop.map(i=>tops[i]),B=loop.map(i=>bottoms[i]),lip= a.kind==='cup'?p.cupDepth+t+1 : ht(a.cx,a.cy);
@@ -168,9 +180,17 @@ for(let k=0;k<features.length;k++){
   const wall=ring(open,(x,y)=>ht(x,y)-t+.3);bridge(last,wall);let lo=wall;for(const u of [.16,.33,.55,.76]){const q=resample(profile(a,(f+1)*u));const rr=q.map(([x,y],i)=>v(x,y,lerp(V[wall[i]][2],V[B[i]][2],smooth(u))));bridge(lo,rr);lo=rr;}bridge(lo,B);metrics.push({name:a.name,through:true,dimensions:[a.w,a.topW,a.l]});continue
  }
  // Filleted, tapered receptacles (actual depth provisional). Interior and underside are distinct surfaces.
- const floorZ=Math.max(t,lip-a.depth),taper=a.kind==='cup'?.86:.87;
+ const floorZ=Math.max(t,lip-a.depth),taper=a.kind==='cup'?p.cupFloorScale:p.pocketFloorScale;
  // Matched-profile radii and draft: gradual lip turn, tapered wall, rounded floor.
- const profileSteps=[[.002,.991],[.009,.983],[.023,.977],[.045,.973],[.18,.962],[.36,.948],[.55,.935],[.72,.922],[.85,taper+.045],[.91,taper+.035],[.955,taper+.025],[.983,taper+.014],[.996,taper+.006],[1,taper]];
+ // Interpolate a molded lip turn, draft section and explicit quarter-circle
+ // wall/floor fillet; depth and nominal aperture stay fixed.
+ const blend=a.kind==='cup'?p.cupFloorBlend:p.pocketFloorBlend;
+ const atFillet=taper+blend, blendDepth=Math.min(.14,blend*Math.min(a.w,a.l)/2/a.depth);
+ const beginFillet=1-blendDepth, startU=.055, startScale=.969;
+ const profileSteps=[[.002,.991],[.009,.983],[.023,.977],[startU,startScale]];
+ for(const u of [.15,.28,.42,.56,.70,.82,beginFillet]) if(u<beginFillet+1e-8)profileSteps.push([u,lerp(startScale,atFillet,(u-startU)/(beginFillet-startU))]);
+ for(const theta of [15,30,45,60,75,90]){const q=theta*Math.PI/180;profileSteps.push([beginFillet+blendDepth*Math.sin(q),taper+blend*Math.cos(q)])}
+
  for(const [u,scale] of profileSteps){
   const q=resample(profile(a,0,scale)),rr=q.map(([x,y],i)=>v(x,y,lerp(mouthZ(open[i][0],open[i][1]),floorZ,u)));
   bridge(last,rr);last=rr;

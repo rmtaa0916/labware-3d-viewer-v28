@@ -198,6 +198,48 @@
       "label": "Lada Niva LITE molded floor tunnel: widely spaced cup wells and a small central recess illustrate the wide end layout.",
       "url": "https://tuning63.ru/product/tonnel-pola-lada-4x4-lite/",
       "image": "https://tuning63.ru/wa-data/public/shop/products/86/48/4886/images/12517/12517.970.png"
+    },
+    {
+      "id": "detail-rails",
+      "type": "visual-refinement",
+      "label": "Observed original twin raised rails flowing into center cutout and cup lobes; narrower 14.5\u201330mm transition and independent 1.9mm crest are provisional visual estimates; finer 2.7mm deck sampling suppresses faceted crest highlights",
+      "status": "reference-grounded candidate; not dimensional evidence"
+    },
+    {
+      "id": "detail-cup-wells",
+      "type": "visual-refinement",
+      "label": "Observed broad molded lip and closed recessed cup floors; larger 1.15mm crown (same \u00d875 opening) and .80 floor scale plus smooth draft and quarter-circle floor fillet; dimensions provisional",
+      "status": "reference-grounded candidate; not dimensional evidence"
+    },
+    {
+      "id": "detail-cutout",
+      "type": "visual-refinement",
+      "label": "Observed tapered completely open cutout with rounded corners; 7mm corner radius and 1.65mm rim lift provisional; no obstructing faces",
+      "status": "reference-grounded candidate; not dimensional evidence"
+    },
+    {
+      "id": "detail-pockets",
+      "type": "visual-refinement",
+      "label": "Observed restrained large-pocket lip and pronounced continuous small-pocket collar; 7mm small-pocket lip and 1.95mm lift, 8mm pocket corner radius, .86 floor scale are provisional; restrained large-pocket crown and inset planar floor rings avoid fake double contours and diagonal shading",
+      "status": "reference-grounded candidate; not dimensional evidence"
+    },
+    {
+      "id": "detail-underside",
+      "type": "visual-refinement",
+      "label": "Smoothly drafted recess backs using matched outer profile; waist return retained; side and underside analogs are non-exact and no fasteners/tabs inferred",
+      "status": "reference-grounded candidate; not dimensional evidence"
+    },
+    {
+      "id": "detail-charcoal",
+      "type": "visual-refinement",
+      "label": "Retain previously validated matte charcoal PBR, mipmapped grain and static soft shadow; compare at same camera to avoid perspective-driven resizing",
+      "status": "reference-grounded candidate; not dimensional evidence"
+    },
+    {
+      "id": "refine-six-detail-validation",
+      "type": "validation",
+      "label": "PASS exact 290\u00d7380\u00d775mm, 0 bad edges, 1379 mirrored ray samples zero drift, 4 closed recess floors and open center, strict Sculta and identical exported GLB SHA; matched-camera four-view Blender visual review passed after rejecting rougher candidate",
+      "path": "six-detail-before-after.jpg"
     }
   ],
   "links": [
@@ -455,6 +497,96 @@
       "source": "analog-lada-niva-lite-tunnel",
       "target": "recesses",
       "relation": "separated cup wells and central recess layout"
+    },
+    {
+      "source": "original",
+      "target": "detail-rails",
+      "relation": "visual evidence (construction analog if specified)"
+    },
+    {
+      "source": "detail-rails",
+      "target": "shell",
+      "relation": "refines geometry or appearance"
+    },
+    {
+      "source": "detail-rails",
+      "target": "refine-six-detail-validation",
+      "relation": "requires visual and mesh verification"
+    },
+    {
+      "source": "original",
+      "target": "detail-cup-wells",
+      "relation": "visual evidence (construction analog if specified)"
+    },
+    {
+      "source": "detail-cup-wells",
+      "target": "recesses",
+      "relation": "refines geometry or appearance"
+    },
+    {
+      "source": "detail-cup-wells",
+      "target": "refine-six-detail-validation",
+      "relation": "requires visual and mesh verification"
+    },
+    {
+      "source": "original",
+      "target": "detail-cutout",
+      "relation": "visual evidence (construction analog if specified)"
+    },
+    {
+      "source": "detail-cutout",
+      "target": "through",
+      "relation": "refines geometry or appearance"
+    },
+    {
+      "source": "detail-cutout",
+      "target": "refine-six-detail-validation",
+      "relation": "requires visual and mesh verification"
+    },
+    {
+      "source": "original",
+      "target": "detail-pockets",
+      "relation": "visual evidence (construction analog if specified)"
+    },
+    {
+      "source": "detail-pockets",
+      "target": "recesses",
+      "relation": "refines geometry or appearance"
+    },
+    {
+      "source": "detail-pockets",
+      "target": "refine-six-detail-validation",
+      "relation": "requires visual and mesh verification"
+    },
+    {
+      "source": "analog-daihatsu-mira-console",
+      "target": "detail-underside",
+      "relation": "visual evidence (construction analog if specified)"
+    },
+    {
+      "source": "detail-underside",
+      "target": "shell",
+      "relation": "refines geometry or appearance"
+    },
+    {
+      "source": "detail-underside",
+      "target": "refine-six-detail-validation",
+      "relation": "requires visual and mesh verification"
+    },
+    {
+      "source": "original",
+      "target": "detail-charcoal",
+      "relation": "visual evidence (construction analog if specified)"
+    },
+    {
+      "source": "detail-charcoal",
+      "target": "polish-material-optics",
+      "relation": "refines geometry or appearance"
+    },
+    {
+      "source": "detail-charcoal",
+      "target": "refine-six-detail-validation",
+      "relation": "requires visual and mesh verification"
     }
   ]
 }
