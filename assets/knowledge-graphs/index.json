@@ -11,6 +11,13 @@
       "type": "asset-specific",
       "path": "../3d-models/car-center-console-v2/reference-graph.json",
       "note": "Visual model evidence, independently maintained."
+    },
+    {
+      "type": "reusable-visual-realism-workflow",
+      "url": "https://github.com/rmtaa0916/Freezer-Monitor/blob/93cf04b5aa19439cea68339661f5dfeeba5bc10c/webapp/coldwatch/spatial/room-assets/reference-graph.json",
+      "source_commit": "93cf04b5aa19439cea68339661f5dfeeba5bc10c",
+      "evidence_url": "https://github.com/rmtaa0916/Freezer-Monitor/blob/93cf04b5aa19439cea68339661f5dfeeba5bc10c/webapp/coldwatch/spatial/room-assets/realism-viewer-proof.json",
+      "note": "Canonical cross-project reference; reuse photographed linear HDR reflections, scanned clean-coating roughness, depth-gated ray-traced AO from native Sculta triangles, baked contact footprints, physically sized neutral area emitters and matched actual desktop/mobile-size WebGL inspection. No need to duplicate the asset evidence or confuse optical rendering with print geometry. 24 paired asset renders and both viewer checks passed; physical device and measured site lighting pending."
     }
   ],
   "integration": "Root README identifies graph index. Native Graphify status is documented separately; manual semantic graph is not native CLI output."
